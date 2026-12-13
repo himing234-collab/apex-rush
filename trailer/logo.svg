@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1824" height="944" viewBox="0 0 456 236" role="img" aria-label="APEX RUSH">
+    <defs>
+     <linearGradient id="silver" x1=".1" y1="0" x2=".1" y2="1"><stop stop-color="white" offset="0"/><stop stop-color="#e8eaf4" offset="1"/></linearGradient>
+     <linearGradient id="gold" x1="0" y1="0" x2=".1" y2="1"><stop stop-color="#ffe038" offset=".1"/><stop stop-color="#ffbb0c" offset="1"/></linearGradient>
+    </defs>
+    <g fill-rule="evenodd" transform="translate(66 8) skewX(-15)">
+     <g fill="url(#silver)">
+      <path d="M-7 104 24 0H92V104H58V84H33L28 104ZM40 61H58V23H51Z"/>
+      <path d="M100 104V0H188L198 11V61L183 76H134V104ZM134 25V51H161L164 48V27L162 25Z"/>
+      <path d="M205 0H298L290 26H238V39H286L279 62H238V78H295L286 104H205Z"/>
+      <path d="M291 104 329 50 303 0H342L355 29 374 0H415L376 50 402 104H362L349 72 330 104Z"/>
+      <path d="M-21 31H18L13 36ZM-37 43H14L10 51ZM-10 57H8L6 61Z"/>
+     </g>
+     <g fill="url(#gold)" transform="translate(3,112)">
+      <path d="M0 104V0H88L98 11V55L84 68 97 104H62L51 73H34V104ZM34 25V48H61L64 45V28L61 25Z"/>
+      <path d="M105 0H139V75L142 78H167L170 75V0H204V91L191 104H118L105 91Z"/>
+      <path d="M212 104V78H271V65L224 59 212 48V12L225 0H309L302 26H246V38L293 44 305 55V91L292 104Z"/>
+      <path d="M312 0H346V38H375V0H409V104H375V65H346V104H312Z"/>
+      <path d="M-27 65H1V70ZM-14 78H1V81Z"/>
+     </g>
+    </g>
+   </svg>

@@ -1,0 +1,21 @@
+{
+  "name": "apex-rush-limit-jp",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "preview": "node shoot.cjs 640 2 1.1,2.7,6.6,11.67,14.2,15.4,19.27,22.55,25.1,27.2,31.6,34.2 preview 60 2",
+    "frames": "node shoot.cjs 2560 8 0:2160 final 60 2",
+    "audio": "python -B score.py && python -B mix.py",
+    "encode": "python -B encode.py",
+    "verify": "python -B verify.py",
+    "build": "npm run audio && npm run frames && npm run encode && npm run verify"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.58.2",
+    "three": "0.187.0"
+  }
+}
