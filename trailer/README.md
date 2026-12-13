@@ -47,3 +47,7 @@ node shoot.cjs 1280 4 14.2,15.4 corner 60 2 png
 ```
 
 Inter、JetBrains Mono 和 Three.js 的许可文本见 [游戏许可目录](../game/licenses/)。
+
+## 发布到 Pages
+
+在本目录运行 `python web.py`，从 `render/APEX-RUSH-LIMIT-JP-1440p60.mp4` 生成桌面和移动版本。已有高清成片时可用 `python web.py --master /path/to/master.mp4`。只校验已有视频可用 `python web.py --verify`。脚本会先校验临时文件，再替换 `../docs/media/` 中的成品。

@@ -14,3 +14,4 @@ __pycache__/
 .idea/
 test-results/
 playwright-report/
+docs/media/*.tmp.mp4
