@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>APEX RUSH 2.1 · 极速狂飙</title><style>/*style*/</style></head>
+<body data-mode="menu">
+<canvas id="world"></canvas>
+<div id="poster"></div>
+<section id="home" class="screen">
+ <header>
+  <div class="brand"><svg viewBox="0 0 50 32"><path fill="#ffce24" d="M0 31 18 1H29L11 31ZM16 31 34 1H43L25 31ZM30 31 43 10 50 31H41L40 26 37 31Z"/></svg><b>SOL BAY</b><span></span><small>STREET SERIES</small></div>
+  <div class="tools">
+   <button data-action="mute" title="音效开关" aria-label="音效开关" class="sq" data-icon="volume"></button>
+   <button data-action="settings" title="游戏设置" aria-label="游戏设置" class="sq" data-icon="gear"></button>
+   <button data-action="fullscreen" title="全屏" aria-label="切换全屏" class="sq" data-icon="max"></button>
+  </div>
+ </header>
+ <main>
+  <div class="title">
+   <svg viewBox="0 0 456 236" role="img" aria-label="APEX RUSH">
+    <defs>
+     <linearGradient id="silver" x1=".1" y1="0" x2=".1" y2="1"><stop stop-color="white" offset="0"/><stop stop-color="#e8eaf4" offset="1"/></linearGradient>
+     <linearGradient id="gold" x1="0" y1="0" x2=".1" y2="1"><stop stop-color="#ffe038" offset=".1"/><stop stop-color="#ffbb0c" offset="1"/></linearGradient>
+    </defs>
+    <g fill-rule="evenodd" transform="translate(66 8) skewX(-15)">
+     <g fill="url(#silver)">
+      <path d="M-7 104 24 0H92V104H58V84H33L28 104ZM40 61H58V23H51Z"/>
+      <path d="M100 104V0H188L198 11V61L183 76H134V104ZM134 25V51H161L164 48V27L162 25Z"/>
+      <path d="M205 0H298L290 26H238V39H286L279 62H238V78H295L286 104H205Z"/>
+      <path d="M291 104 329 50 303 0H342L355 29 374 0H415L376 50 402 104H362L349 72 330 104Z"/>
+      <path d="M-21 31H18L13 36ZM-37 43H14L10 51ZM-10 57H8L6 61Z"/>
+     </g>
+     <g fill="url(#gold)" transform="translate(3,112)">
+      <path d="M0 104V0H88L98 11V55L84 68 97 104H62L51 73H34V104ZM34 25V48H61L64 45V28L61 25Z"/>
+      <path d="M105 0H139V75L142 78H167L170 75V0H204V91L191 104H118L105 91Z"/>
+      <path d="M212 104V78H271V65L224 59 212 48V12L225 0H309L302 26H246V38L293 44 305 55V91L292 104Z"/>
+      <path d="M312 0H346V38H375V0H409V104H375V65H346V104H312Z"/>
+      <path d="M-27 65H1V70ZM-14 78H1V81Z"/>
+     </g>
+    </g>
+   </svg>
+   <div class="subtitle"><i></i><span>极速狂飙</span><i></i></div>
+  </div>
+  <div class="actions">
+   <nav class="events" aria-label="赛事类型">
+    <button data-action="event" data-i="0">街头竞速</button>
+    <button data-action="event" data-i="1">幽灵计时</button>
+    <button data-action="event" data-i="2">限时穿流</button>
+   </nav>
+   <button data-action="play" class="go"><span data-icon="flag"></span><strong>开始竞速</strong><span data-icon="rush"></span></button>
+   <div class="pair">
+    <button data-action="garage"><span data-icon="car"></span>车库</button>
+    <button data-action="guide"><span data-icon="pad"></span>操作指南</button>
+   </div>
+  </div>
+ </main>
+ <footer>
+  <button data-action="radio" id="radio" aria-label="播放或暂停音乐">
+    <span class="album"><i></i><i></i><i></i><i></i><i></i></span>
+    <span><small>SOL FM <em>98.6</em></small><b>Afterglow</b></span>
+    <span data-icon="play" id="musicstate"></span>
+  </button>
+  <div class="route">
+   <button class="routedesc" data-action="routes" aria-label="查看三条赛道和纪录">
+    <div class="routetitle"><span data-icon="pin"></span><b id="rname">落日海湾</b> <i id="rnum">01 / 03</i><small id="routedetail"></small></div>
+    <div class="routeinfo" id="rinfo"></div>
+   </button>
+   <button data-action="prev" class="sq" aria-label="上一条赛道" data-icon="left"></button>
+   <button data-action="next" class="sq" aria-label="下一条赛道" data-icon="right"></button>
+  </div>
+ </footer>
+</section>
+<section id="garage" class="screen">
+ <div class="panel">
+  <div class="kicker">CUSTOM SHOP</div><h1>我的车库</h1>
+  <div class="part">A01 <i> / </i> GT-RS</div>
+  <div class="spec"><span>极速 <b id="maxv">266 KM/H</b></span><span>驱动 <b>RWD</b></span></div>
+  <div class="swatchtitle">性能调校</div>
+  <div class="tunes option"><button data-action="setup" data-i="0">均衡</button><button data-action="setup" data-i="1">抓地</button><button data-action="setup" data-i="2">极速</button></div>
+  <div id="tunedesc"></div>
+  <div class="swatchtitle">车身涂装 <b id="cname"></b></div>
+  <div id="paint"></div>
+  <button class="go" data-action="closeGarage">完成<span data-icon="check"></span></button>
+ </div>
+ <div id="rotate"><span data-icon="move"></span> 拖动查看车辆</div>
+</section>
+<section id="hud" class="screen">
+ <div id="flare"></div>
+ <div id="splitnow"></div>
+ <div id="pace"></div>
+ <div id="turnnote"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"><path d="M9 34V23Q9 12 21 12H33M26 5L33 12L26 19"/></svg><span></span></div>
+ <div id="sideL" class="blind"></div><div id="sideR" class="blind"></div>
+ <div id="burn"><span></span><b>绿灯区给油</b></div>
+ <div id="racehead">
+  <div class="rank"><strong id="rank">4</strong><b id="field"> / 4</b><div class="clock" id="timer">00:00.00</div></div>
+  <div class="progress">
+   <div><small id="hname"></small><strong id="percent">0%</strong></div>
+   <div class="bar"><i id="fill"></i><b></b><b></b></div>
+  </div>
+  <div class="tools">
+   <button data-action="cam" aria-label="切换视角" title="切换视角 C" class="sq" data-icon="camera"></button>
+   <button data-action="pause" aria-label="暂停" title="暂停 ESC" class="sq" data-icon="pause"></button>
+  </div>
+ </div>
+ <canvas id="map" width="360" height="360"></canvas>
+ <div class="meter">
+  <div id="wear" hidden>
+   <svg viewBox="0 0 30 52" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 2Q15 0 22 2L26 10V43L23 49Q15 51 7 49L4 43V10Z" fill="#101928" stroke="#c9d3ea" stroke-width="1.3"/>
+    <path d="M8 16Q15 12 22 16L20 21H10ZM10 34H20L22 40H8Z" fill="#b8c6d4"/>
+    <path id="wfront" d="M7 11L9 5Q15 3 21 5L23 11Q15 9 7 11Z"/>
+    <path id="wleft" d="M2 14H6V39H2Z"/><path id="wright" d="M24 14H28V39H24Z"/>
+    <path id="wrear" d="M7 43H23L21 47H9Z"/>
+   </svg>
+   <div><b id="wearpart">车损</b><strong id="wearvalue">0%</strong></div>
+  </div>
+  <div id="dial"><span id="gear">1</span><strong id="speed">000</strong><small>KM/H</small></div>
+  <div id="revs"></div>
+  <div class="nit"><span data-icon="bolt"></span><div class="bar"><i id="fuel"></i></div><b>N₂O</b></div>
+ </div>
+ <div id="points"></div>
+ <div id="count"></div>
+ <div id="hint"></div>
+ <div id="score"></div>
+ <div id="touch">
+  <div><button data-key="ArrowLeft" aria-label="左转" data-icon="left"></button><button data-key="ArrowRight" aria-label="右转" data-icon="right"></button></div>
+  <div><button data-key="Space">漂移</button><button data-key="ShiftLeft" data-icon="bolt" aria-label="氮气"></button><button data-key="ArrowDown">刹车</button><button data-key="ArrowUp">油门</button></div>
+ </div>
+</section>
+<section id="photo" class="screen" hidden>
+ <div class="phototop"><span class="kicker">SOL BAY　/　PHOTO</span><button class="sq" data-icon="close" data-action="unphoto" aria-label="退出摄影"></button></div>
+ <div class="photobar"><div class="pd"><b>摄影模式</b><small>拖动环绕车辆</small></div>
+ <label>视野<input type="range" min="27" max="75" value="48" id="zoom"></label><label>倾角<input type="range" min="-18" max="18" value="0" id="roll"></label>
+ <button class="go" data-action="capture">保存照片</button></div>
+</section>
+<section id="dialog" class="screen" hidden>
+ <article id="popup">
+  <button class="sq" id="x" data-action="close" aria-label="关闭" data-icon="close"></button>
+  <div id="content"></div>
+ </article>
+</section>
+<div id="notice"></div>
+<div class="screen" id="loading" hidden><span></span><b>正在准备赛道</b></div>
+<script>/*bundle*/</script></body></html>

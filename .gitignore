@@ -1,0 +1,16 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+*.local
+.env*
+game/APEX-RUSH-*.html
+__pycache__/
+*.pyc
+*.tmp
+*.bak
+.venv/
+.vscode/
+.idea/
+test-results/
+playwright-report/

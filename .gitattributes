@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.mp4 binary
+*.flac binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.woff2 binary
+/docs/index.html linguist-generated=true
+/docs/media/* linguist-vendored=true
+/game/package-lock.json linguist-generated=true
+/trailer/package-lock.json linguist-generated=true
