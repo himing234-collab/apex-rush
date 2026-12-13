@@ -48,6 +48,14 @@ function sound(){
  save()
 }
 drawIcons();setRoute();sound()
+if (WITH_TRAILER) {
+ const {installPlayer} = require('./pages/player.js')
+ installPlayer({
+  canOpen: () => mode === 'menu' && !dialog && !busy,
+  quiet: () => { clearKeys(); audio.setVolume(0,0) },
+  restore: sound
+ })
+}
 $('paint').innerHTML=colors.map(([name,hex],i)=>'<button title="'+name+'" aria-label="'+name+'" class="swatch" data-action="swatch" data-i="'+i+'" style="background:#'+hex.toString(16).padStart(6,'0')+'"></button>').join('')
 $('revs').innerHTML='<i></i>'.repeat(21)
 const revs=all('#revs i')

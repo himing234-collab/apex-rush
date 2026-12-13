@@ -1,0 +1,21 @@
+<dialog id="cinema" aria-labelledby="film-title">
+  <div class="film-bar">
+    <div class="film-name"><span>APEX <i>RUSH</i></span><strong id="film-title" lang="ja">限界突破</strong><small>日语概念预告　/　00:36</small></div>
+    <button class="sq" id="back-to-game" type="button" title="返回游戏" aria-label="返回游戏">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div>
+  <div class="film-window">
+    <video id="film" controls playsinline preload="none" aria-label="APEX RUSH 限界突破，36 秒日语概念预告，无对白"></video>
+    <button id="film-start" type="button" aria-label="播放预告" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 22 12 6 21Z"/></svg>
+    </button>
+    <p id="film-error" role="status" hidden>视频加载失败，<a href="./media/limit-jp.mp4" target="_blank" rel="noopener">直接打开 MP4 ↗</a></p>
+  </div>
+  <div class="film-bar end">
+    <span>♫　Zero Margin</span>
+    <a href="https://github.com/himing234-collab/apex-rush/releases/download/v2.1.0/APEX-RUSH-LIMIT-JP-1440p60.mp4">1440p 下载 ↓</a>
+    <a href="https://github.com/himing234-collab/apex-rush/releases/download/v2.1.0/APEX-RUSH-2.1.html">离线游戏 ↓</a>
+    <a href="https://github.com/himing234-collab/apex-rush" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</dialog>
