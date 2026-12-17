@@ -2,10 +2,12 @@
 
 [**🏁 立即试玩逆重力杯**](https://himing234-collab.github.io/apex-rush/#race)　 ·　 [**九界穿越**](https://himing234-collab.github.io/apex-rush/#explore)　 ·　 [**游戏主菜单**](https://himing234-collab.github.io/apex-rush/)　 ·　 [**3.4 离线版**](https://github.com/himing234-collab/apex-rush/releases/download/v3.4.0/APEX-RUSH-3.4.html)　 ·　 [**完整游戏源码**](https://github.com/himing234-collab/apex-rush/releases/download/v3.4.0/APEX-RUSH-3.4-Source.zip)
 
-| [▶ 《逆重力》 · 01:12](https://himing234-collab.github.io/apex-rush/media/gravity.mp4) | [▶ 《风暴》 · 00:56](https://himing234-collab.github.io/apex-rush/media/storm.mp4) |
-| :---: | :---: |
-| [![点击播放逆重力](docs/assets/gravity.jpg)](https://himing234-collab.github.io/apex-rush/media/gravity.mp4) | [![点击播放风暴](docs/assets/storm.jpg)](https://himing234-collab.github.io/apex-rush/media/storm.mp4) |
-| 九车竞速 · 城市折叠 · 断桥飞跃 | 九界穿越 · 开放世界探索 |
+| [▶ 《逆重力》 · 01:12](https://himing234-collab.github.io/apex-rush/media/gravity.mp4) | [▶ 《风暴》 · 00:56](https://himing234-collab.github.io/apex-rush/media/storm.mp4) | [▶ 《限界突破》日文版 · 00:36](https://himing234-collab.github.io/apex-rush/media/limit-jp.mp4) |
+| :---: | :---: | :---: |
+| [![点击播放逆重力](docs/assets/gravity.jpg)](https://himing234-collab.github.io/apex-rush/media/gravity.mp4) | [![点击播放风暴](docs/assets/storm.jpg)](https://himing234-collab.github.io/apex-rush/media/storm.mp4) | [![点击播放限界突破日文版](docs/assets/limit-jp.jpg)](https://himing234-collab.github.io/apex-rush/media/limit-jp.mp4) |
+| 九车竞速 · 城市折叠 · 断桥飞跃 | 九界穿越 · 开放世界探索 | 36 秒日语概念预告 |
+
+[**打开宣传片索引页**](https://himing234-collab.github.io/apex-rush/trailers.html)
 
 ## 3.4 · 逆重力杯
 
@@ -50,6 +52,7 @@
 
 - [《风暴》 · 56 秒](https://himing234-collab.github.io/apex-rush/media/storm.mp4) 展示九界穿越玩法。配乐改编自维瓦尔第《夏》第三乐章。[高清下载](https://github.com/himing234-collab/apex-rush/releases/tag/v3.0.0)
 - [《逆重力》 · 72 秒](https://himing234-collab.github.io/apex-rush/media/gravity.mp4) 收录新版九车夜赛冲线镜头。3.4 提供可操作的折叠都市、垂直环道和断桥飞跃。配乐改编自贝多芬《第五交响曲》第一乐章。[高清下载](https://github.com/himing234-collab/apex-rush/releases/tag/gravity-break-race)
+- [《限界突破》日文版 · 36 秒](https://himing234-collab.github.io/apex-rush/media/limit-jp.mp4) 日文字幕概念预告。[制作说明](trailer/README.md)
 
 点击上方封面单独打开视频。游戏不加载宣传片。[2.1 历史版本与《限界突破》](https://github.com/himing234-collab/apex-rush/releases/tag/v2.1.0)
 

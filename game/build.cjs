@@ -12,6 +12,8 @@ if (pages) {
  require('child_process').execFileSync(process.execPath,['build.cjs'])
  fs.copyFileSync('APEX-RUSH-3.4.html','../docs/APEX-RUSH-3.4.html')
  html=html.replace('</head>',()=>read('pages/head.html')+'</head>')
+ html=html.replace('<div class="tools"><button data-action="gravity"',()=>'<div class="tools"><a class="trailerLink" href="./trailers.html">▶ 宣传片</a><button data-action="gravity"')
+ html=html.replace('</head>',()=>'<style>.trailerLink{display:inline-flex;align-items:center;justify-content:center;padding:.55em .95em;color:#ffdc68;background:#0b1528dd;border:1px solid #ffdc68;border-radius:4px;font-weight:800;text-decoration:none;white-space:nowrap}.trailerLink:hover{background:#ffdc68;color:#071222}@media(max-width:650px){.trailerLink{font-size:12px;padding:.5em}}</style></head>')
 }
 const destination=pages?'../docs/index.html':'APEX-RUSH-3.4.html'
 fs.writeFileSync(destination,html)
