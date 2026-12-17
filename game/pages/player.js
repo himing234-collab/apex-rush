@@ -6,9 +6,9 @@ export function installPlayer({canOpen, quiet, restore}) {
   const trigger = get('watch')
   const play = get('film-start')
   const error = get('film-error')
-  const source = './media/limit-jp.mp4'
-  const compact = './media/limit-mobile.mp4'
-  const fragment = '#trailer'
+  let source,compact
+  const requested = () => ({'#trailer':'gravity','#gravity':'gravity','#storm':'storm'})[location.hash]
+  const fragment = '#gravity'
   let fallback = false
 
   function start() {
@@ -19,23 +19,39 @@ export function installPlayer({canOpen, quiet, restore}) {
     })
   }
   function show() {
-    if (box.open || !canOpen()) return
-    quiet()
-    box.showModal()
+    const film=requested()
+    if (!film) return
+    if (!box.open) {
+      if (!canOpen()) return
+      quiet()
+      box.showModal()
+    }
+    const storm=film==='storm'
+    const title=storm?'风暴':'逆重力'
+    get('film-title').textContent=title
+    box.querySelector('.film-name small').textContent=storm?'玩法预告　/　00:56':'概念预告　/　01:12'
+    get('other-film').href=storm?'#gravity':'#storm'
+    get('other-film').textContent=storm?'切换《逆重力》':'切换《风暴》'
+    get('film-hd').href='https://github.com/himing234-collab/apex-rush/releases/download/'+(storm?'v3.0.0/APEX-RUSH-3.0-Storm':'gravity-break-race/APEX-RUSH-Gravity-Break')+'-1440p60.mp4'
+    video.setAttribute('aria-label','APEX RUSH '+title)
+    source='./media/'+film+'.mp4'
+    compact='./media/'+film+'-mobile.mp4'
+    error.querySelector('a').href=source
+    video.poster='./assets/'+film+'.jpg'
     error.hidden = true
     fallback = false
-    video.poster = './assets/poster.jpg'
+
     video.src = (matchMedia('(max-width: 900px)').matches || navigator.connection?.saveData)
       ? compact : source
     video.focus({preventScroll: true})
     start()
   }
   function followLink() {
-    if (location.hash === fragment) show()
+    if (requested()) show()
     else if (box.open) box.close()
   }
   function resetLink() {
-    if (location.hash === fragment) history.replaceState(null,'',location.pathname + location.search)
+    if (requested()) history.replaceState(null,'',location.pathname + location.search)
   }
   trigger.addEventListener('click', () => {
     if (!canOpen()) return
@@ -47,7 +63,7 @@ export function installPlayer({canOpen, quiet, restore}) {
     if (!box.open || !video.hasAttribute('src')) return
     if (!fallback) {
       fallback = true
-      video.src = video.src.endsWith('limit-mobile.mp4') ? source : compact
+      video.src = video.src.endsWith('-mobile.mp4') ? source : compact
       start()
     } else {
       play.hidden = true

@@ -1,3 +1,4 @@
+import {installRoam} from './roam.js'
 import {Race,Track,races,clamp,disciplines,setups} from './race'
 import {pad,stamp,delta,register,record,medal,splits,goal,grid} from './records'
 import {loadTrial} from './trial'
@@ -47,7 +48,13 @@ function sound(){
  audio.setVolume(prefs.mute?0:prefs.fx/100,play?prefs.music/100:0)
  save()
 }
+$('revs').innerHTML='<i></i>'.repeat(21)
+const roaming=installRoam({
+ $,prefs,audio,input,press:code=>keys.add(code),clearKeys,setMode,say,sound,save,quit,
+ startAudio,create:async()=>{if(!world)world=await World.create($('world'),[sky,palm,road]);return world}
+})
 drawIcons();setRoute();sound()
+if(location.hash==='#explore')roaming.open()
 if (WITH_TRAILER) {
  const {installPlayer} = require('./pages/player.js')
  installPlayer({
@@ -57,7 +64,6 @@ if (WITH_TRAILER) {
  })
 }
 $('paint').innerHTML=colors.map(([name,hex],i)=>'<button title="'+name+'" aria-label="'+name+'" class="swatch" data-action="swatch" data-i="'+i+'" style="background:#'+hex.toString(16).padStart(6,'0')+'"></button>').join('')
-$('revs').innerHTML='<i></i>'.repeat(21)
 const revs=all('#revs i')
 function swatch(i){
  choice=i
@@ -90,9 +96,10 @@ function heading(k,t){return '<div class="kicker">'+k+'</div><h1>'+t+'</h1>'}
 function action(id,label,cls='alt'){return '<button class="'+cls+'" data-action="'+id+'">'+label+'</button>'}
 function row(a,b){return '<div class="row"><span>'+a+'</span><div>'+b+'</div></div>'}
 function guide(){
- const rows=[['油门 / 刹车','W S','↑ ↓'],['向左 / 向右','A D','← →'],['氮气加速','Shift'],['手刹漂移','Space'],['切换视角 / 摄影','C','F'],['暂停 / 继续','Esc','P'],['重新开始','R']]
+ const rows=[['开放世界 / 穿越门','E'],['探索地图 / 切换世界','M','Tab'],['油门 / 刹车','W S','↑ ↓'],['向左 / 向右','A D','← →'],['氮气加速','Shift'],['手刹漂移','Space'],['切换视角 / 摄影','C','F'],['暂停 / 继续','Esc','P'],['重新开始','R']]
  open('guide',heading('DRIVING SCHOOL','操作指南')+
  rows.map(([label,...values])=>row(label,values.map(group=>group.split(' ').map(v=>'<kbd>'+v+'</kbd>').join('')).join('　/　'))).join('')+
+ '<p><b>九界穿越</b>　在主菜单选择开放世界。沿导航收集地标，或点击地图任意位置设路标。长按 S 倒车，按 R 回到公路。靠近穿越门按 E 前往下一站。</p>'+
  '<p><b>完美起步</b>　起跑灯条进入绿色区域再按住油门，获得额外初速和氮气。提前给油可以正常起步。</p>'+
  '<p><b>攻弯与超车</b>　提前转向，按手刹甩尾，松开后稳住车身结算漂移。跟在前车后方 6–29 米可吸尾流。氮气耗尽后先松开，蓄能过刻度再按。</p>'+
  '<p><b>'+disciplines[prefs.mode].name+'</b>　'+disciplines[prefs.mode].desc+' 点击主菜单的赛道名可查看奖牌和最佳成绩。</p>'+
@@ -277,6 +284,7 @@ function fire(task,node){
   case 'radio':prefs.radio=!old;if(prefs.radio){prefs.mute=false;prefs.music=prefs.music||42}sound();break
   case 'fullscreen':
    try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>say('当前浏览器无法进入全屏'))}catch{say('当前浏览器无法进入全屏')}break
+  case 'explore':roaming.open();break
   case 'event':prefs.mode=+node.dataset.i;setRoute();break
   case 'routes':routes();break
   case 'select':prefs.id=+node.dataset.i;setRoute();hide();break
@@ -324,7 +332,7 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('keydown',e=>{
  const c=e.code
- if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(roaming.active||e.ctrlKey||e.metaKey||e.altKey)return
  if(busy){if(['KeyW','ShiftLeft','ArrowUp','ShiftRight'].includes(c))keys.add(c);return}
  if(photo){if(!e.repeat&&(c==='Escape'||c==='KeyF'))unphoto();return}
  if(c==='Escape'||(c==='KeyP'&&mode==='run')){
@@ -337,6 +345,7 @@ document.addEventListener('keydown',e=>{
   return
  }
  if(mode==='menu'){
+  if(!e.repeat&&c==='KeyE'){fire('explore');return}
   if(!e.repeat&&['Enter','Space','ArrowLeft','ArrowRight'].includes(c)){e.preventDefault();fire(c==='ArrowLeft'?'prev':c==='ArrowRight'?'next':'play')}
   return
  }
@@ -353,7 +362,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('keyup',e=>keys.delete(e.code))
 document.addEventListener('pointerdown',e=>{
  const a=e.target.closest('[data-key]')
- if(a&&mode==='run'&&!dialog){
+ if(a&&(mode==='run'||roaming.driving)&&!dialog){
   e.preventDefault();a.setPointerCapture(e.pointerId)
   touch.set(e.pointerId,a.dataset.key);a.classList.add('pressed')
  }
@@ -377,7 +386,7 @@ for(let action of ['pointerup','pointercancel','lostpointercapture']){
  })
 }
 addEventListener('blur',()=>{clearKeys();if(!dialog&&!busy&&mode==='run')pause()})
-addEventListener('resize',()=>{if(world){world.resize(prefs.quality);if(photo)drawPhoto();if(mode==='run'&&(paused||race.done))world.draw(race,0)}})
+addEventListener('resize',()=>{if(world&&!roaming.active){world.resize(prefs.quality);if(photo)drawPhoto();if(mode==='run'&&(paused||race.done))world.draw(race,0)}})
 $('world').addEventListener('webglcontextlost',e=>{e.preventDefault();if(mode==='run'&&!dialog)pause();say('图形设备连接中断，请重新打开游戏')})
 
 

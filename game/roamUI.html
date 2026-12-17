@@ -1,0 +1,67 @@
+<section id="atlas" class="screen" hidden>
+ <div id="vista"></div>
+ <div class="at-top">
+  <button class="at-back" data-w="back"><span data-icon="left"></span><span id="atReturn">主菜单</span></button>
+  <div class="at-brand"><i></i>WORLD SHIFT <em>/</em> 九界穿越</div>
+  <div class="at-stat"><span data-icon="pin"></span><b id="totalStamps">00</b> / 45</div>
+ </div>
+ <div id="atCopy">
+  <div class="at-slug"><b id="atIndex"></b><i></i><span id="atEnglish"></span></div>
+  <h1 id="atTitle"></h1>
+  <p id="atStory"></p>
+  <div class="at-model"><span data-icon="car"></span><b id="atCar"></b><em></em><span id="atStyle"></span></div>
+  <button data-w="depart" class="go"><strong id="atDrive">进入世界</strong><span data-icon="rush"></span></button>
+ </div>
+ <div class="at-bottom">
+  <div class="at-strip"><span>开放世界 <em>/</em> 自由探索</span><small>←　→　切换世界　　 ENTER　出发</small></div>
+  <div id="atCards"></div>
+ </div>
+</section>
+<section id="exploreHud" class="screen" hidden>
+ <div class="field-name">
+  <div><i></i><small id="regNum"></small><b id="regName"></b></div>
+  <div class="stamps"><span id="stampBars"></span><small id="stampCount"></small></div>
+ </div>
+ <div class="field-tools">
+  <button data-w="atlas" title="切换世界 Tab"><span class="world-mark"></span><span>世界</span></button>
+  <button data-w="map" title="打开地图 M"><span data-icon="pin"></span><span>地图</span></button>
+  <button data-w="cam" class="sq" aria-label="切换视角 C" data-icon="camera"></button>
+  <button data-w="pause" class="sq" aria-label="暂停 Esc" data-icon="pause"></button>
+ </div>
+ <div id="runStatus" hidden></div>
+ <button data-w="map" id="navInfo"></button>
+ <button data-w="map" id="miniMapButton" aria-label="查看全图"><canvas id="miniMap" width="384" height="384"></canvas></button>
+ <div id="newStamp" hidden></div>
+ <div id="fieldTip"></div>
+ <button id="phaseJump" data-w="jump" hidden></button>
+ <div id="fieldFlash"></div>
+</section>
+<section id="routeBook" class="screen" hidden>
+ <div class="book-map"><canvas id="fullMap" width="1200" height="1200" aria-label="点击地图设置目的地"></canvas><span>北 ↑</span><small>点击地图任意位置设置路标</small></div>
+ <div class="book-text">
+  <div class="book-title"><div><small>WAYPOINTS　 /　 探索地图</small><h2 id="bookTitle"></h2></div><button data-w="back" class="sq" data-icon="close" aria-label="关闭地图"></button></div>
+  <div id="locations"></div>
+  <div class="book-actions"><button data-w="clear">清除导航</button><button data-w="atlas">切换世界</button></div>
+  <button data-w="challenge" class="go" id="bookChallenge">环游计时</button>
+  <small id="recordText"></small>
+ </div>
+</section>
+<section id="pit" class="screen" hidden>
+ <div class="roam-panel">
+  <div class="kicker">WORLD SHIFT　 /　 自由探索</div>
+  <h1 id="pitName"></h1><p id="pitStats"></p>
+  <button data-w="resume" class="go">继续驾驶</button>
+  <div class="pit-pair"><button data-w="map">探索地图　M</button><button data-w="atlas">切换世界　Tab</button></div>
+  <div class="pit-pair"><button data-w="photo">摄影模式　F</button><button data-w="tow">返回公路　R</button></div>
+  <div class="pit-pair"><button data-w="quality" id="pitQuality"></button><button data-w="mute" id="pitMute"></button></div>
+  <button data-w="home" class="alt">返回主菜单</button>
+  <p>W 加速，S 刹车或倒车，A / D 转向。空格漂移，Shift 加速，C 切换视角。靠近穿越门按 E 前往下一站。</p>
+ </div>
+</section>
+<section id="snapshot" class="screen" hidden>
+ <div class="phototop"><span class="kicker">WORLD SHIFT　 /　 PHOTO</span><button class="sq" data-icon="close" data-w="back" aria-label="退出摄影"></button></div>
+ <div class="photobar"><div class="pd"><b>自由摄影</b><small>拖动环绕车辆</small></div>
+ <label>视野<input type="range" min="24" max="76" value="42" id="fieldZoom"></label>
+ <label>倾角<input type="range" min="-22" max="22" value="0" id="fieldRoll"></label>
+ <button class="go" data-w="save">保存照片</button></div>
+</section>

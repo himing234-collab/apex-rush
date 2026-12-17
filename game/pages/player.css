@@ -55,3 +55,5 @@
  .film-name small{display:none}
 }
 @media(prefers-reduced-motion:reduce){#poster,#popup{animation:none}button{transition:none}}
+
+#cinema #other-film{color:var(--y);margin-right:auto}.film-bar.end{gap:1em}@media(max-width:520px){.film-bar.end a:last-child{display:none}.film-bar.end{font-size:12px;gap:.6em}}

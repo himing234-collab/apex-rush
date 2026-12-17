@@ -1,6 +1,12 @@
 # APEX RUSH · 极速狂飙
 
-[**在线试玩**](https://himing234-collab.github.io/apex-rush/)　·　[**观看《限界突破》**](https://himing234-collab.github.io/apex-rush/#trailer)　·　[离线游戏](https://github.com/himing234-collab/apex-rush/releases/download/v2.1.0/APEX-RUSH-2.1.html)　·　[视频、配乐与拉片室](https://github.com/himing234-collab/apex-rush/releases/tag/v2.1.0)
+## 3.0 · 九界穿越
+
+主菜单选「开放世界」或按 E，进入九个独立的自由驾驶区域。霓虹港、星环城与七大自然极境各配一辆专属座驾。按 M 打开地图，点击设路标、探索 45 处地标，或开始五站环游计时。靠近穿越门按 E，随时按 Tab 切换世界，F 进入摄影模式。
+
+[九界车型、驾驶操作与开发说明](game/README.md) · [进入本地 Pages 构建的探索模式](docs/index.html#explore)
+
+[**在线试玩**](https://himing234-collab.github.io/apex-rush/) · [**直接进入九界穿越**](https://himing234-collab.github.io/apex-rush/#explore) · [**《风暴》**](https://himing234-collab.github.io/apex-rush/#storm) · [**《逆重力》**](https://himing234-collab.github.io/apex-rush/#gravity) · [3.0 离线游戏与源码](https://github.com/himing234-collab/apex-rush/releases/tag/v3.0.0)
 
 [![金色赛车驶过落日海湾的主菜单，点击进入游戏](.github/previews/title.jpg)](https://himing234-collab.github.io/apex-rush/)
 
@@ -8,9 +14,7 @@
 
 **Play in your browser.** Pick a course in the lower right, then press the yellow race button. Use WASD or the arrow keys to drive, Space to drift and Shift for nitrous. Touch controls appear on mobile. A WebGL 2 browser is required.
 
-| [霓虹下城 · 游戏实机](https://himing234-collab.github.io/apex-rush/) | [《限界突破》· 日语概念预告](https://himing234-collab.github.io/apex-rush/#trailer) |
-|:--:|:--:|
-| ![在雨后市区追赶三名对手](.github/previews/race.jpg) | ![宣传片中金色跑车飞越山谷](.github/previews/film.jpg) |
+[![逆重力](docs/assets/gravity.jpg)](https://himing234-collab.github.io/apex-rush/#gravity)
 
 ## 第一场比赛
 
@@ -33,11 +37,10 @@
 
 ## 宣传片
 
-点击菜单右上角的「观看预告」，或打开[影片直达页](https://himing234-collab.github.io/apex-rush/#trailer)。36 秒的《限界突破》使用独立的三维渲染、日语字卡和原创配乐《Zero Margin》。片中的山道排水渠与断崖飞跃是为宣传片设计的场景。实际可玩的赛道见上表。
+- [《风暴》 · 56 秒](https://himing234-collab.github.io/apex-rush/#storm) 展示九界穿越玩法。配乐改编自维瓦尔第《夏》第三乐章。[高清下载](https://github.com/himing234-collab/apex-rush/releases/tag/v3.0.0)
+- [《逆重力》 · 72 秒](https://himing234-collab.github.io/apex-rush/#gravity) 收录新版九车夜赛冲线镜头。城市折叠等特技为概念预告专属。配乐改编自贝多芬《第五交响曲》第一乐章。[高清下载](https://github.com/himing234-collab/apex-rush/releases/tag/gravity-break-race)
 
-- 只有打开播放器时才请求 MP4。默认使用 1080p60，窄屏或开启节流模式的浏览器优先使用 720p30。
-- [下载 1440p60 原片](https://github.com/himing234-collab/apex-rush/releases/download/v2.1.0/APEX-RUSH-LIMIT-JP-1440p60.mp4) · [下载无损配乐](https://github.com/himing234-collab/apex-rush/releases/download/v2.1.0/APEX-RUSH-Zero-Margin.flac) · [下载离线拉片室](https://github.com/himing234-collab/apex-rush/releases/download/v2.1.0/APEX-RUSH-Film-Study.html)
-- [预告片制作说明](trailer/README.md)包含镜头、车辆、混音、逐帧渲染和成片校验步骤。
+打开播放器才加载视频。桌面版默认 1080p60，窄屏及省流模式使用 720p30。[2.1 历史版本与《限界突破》](https://github.com/himing234-collab/apex-rush/releases/tag/v2.1.0)
 
 ## 本地开发
 
@@ -50,10 +53,10 @@ npm --prefix game run build
 npm --prefix game run pages
 ```
 
-- `build` 生成可单独带走的 `game/APEX-RUSH-2.1.html`，包含贴图、字体和游戏逻辑。
+- `build` 生成可单独带走的 `game/APEX-RUSH-3.0.html`，包含贴图、字体和游戏逻辑。
 - `pages` 生成含播放器的 `docs/index.html`。在仓库根目录运行 `python -m http.server 8080 --bind 127.0.0.1 --directory docs`，用浏览器访问 [localhost:8080](http://localhost:8080/)。
-- `test` 覆盖三条路线、三种模式、三种调校构成的 27 个完赛组合，以及六组不转向对照、赛道坡度、车损和碰撞等测试。
-- GitHub Pages 从 `main` 分支的 `/docs` 发布。修改游戏后，重建 Pages 并将源码与页面一并提交。重新制作视频时，使用 [Web 转码脚本](trailer/web.py) 更新站点媒体。
+- `test` 覆盖三条路线、三种模式、三种调校构成的 27 个完赛组合，以及六组不转向对照、赛道坡度、车损和碰撞等测试，同时检查九辆探索车的几何、倒车、漂移、氮气限速和越界复位。
+- GitHub Pages 从 `main` 分支的 `/docs` 发布。修改游戏后，重建 Pages 并将源码与页面一并提交。网页视频位于 docs/media/。
 
 ## 项目结构
 
