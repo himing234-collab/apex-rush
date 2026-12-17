@@ -75,7 +75,7 @@ export function installGravity({$,create,input,prefs,clearKeys,setMode,quit,audi
   screen('menu')
   panel.innerHTML=`<div class="gbStudio">
    <div class="gbBrand"><svg viewBox="0 0 50 32"><path d="M0 31 18 1H29L11 31ZM16 31 34 1H43L25 31ZM30 31 43 10 50 31H41L40 26 37 31Z"/></svg><b>APEX RUSH</b><small>　/　3.4</small></div>
-   <div class="gbNav">${WITH_TRAILER?'<button class="filmLink">▶ 预告片 ×2</button>':''}${btn('help','驾驶指南')}${btn('exit','主菜单 ↗')}</div>
+   <div class="gbNav">${btn('help','驾驶指南')}${btn('exit','主菜单 ↗')}</div>
    <aside class="gbRail">
     <div class="gbWord"><svg viewBox="0 0 352 105" aria-label="逆重力"><g transform="translate(23,1) skewX(-12)" fill="#eefaff" fill-rule="evenodd"><path transform="translate(0,0)" d="M2 3H19L26 24H10ZM2 34H25V75L35 84H104L96 98H29L17 89L1 102V83L10 76V48H2ZM34 0H52L58 12H44ZM78 0H96L87 12H70ZM29 15H102L96 28H73V53H83V33H98V65H73L62 79H40L54 65H32V33H47V53H57V28H29Z"/><path transform="translate(112,0)" d="M10 6L95 1L89 12L59 14V18H101L96 29H59V33H94V68H59V72H94V82H59V86H102L96 98H-1V86H42V82H7V72H42V68H7V33H42V29H0V18H42V15L10 17ZM23 42V46H42V42ZM23 54V59H42V54ZM59 42V46H78V42ZM59 54V59H78V54Z"/><path transform="translate(224,0)" d="M36 1H56L55 20H100L93 89L82 99H52L58 83H74L80 36H53L48 63L20 99H-3L29 56L33 36H2L7 20H35Z"/></g></svg></div><div class="gbKicker">GRAVITY BREAK　 /　 <b>逆重力杯</b></div>
     <div class="gbList">${events.map(([name,start,end],i)=>btn('e'+i,`<small>${i===0?'GP':pad(i)}</small><strong>${name}</strong><span>${(end/1000).toFixed(1)} km</span>`,'gbRace')).join('')}</div>

@@ -56,16 +56,8 @@ const roaming=installRoam({
 })
 const gravity=installGravity({$,prefs,clearKeys,setMode,input,quit,audio,startAudio,say,create:async()=>{if(!world)world=await World.create($('world'),[sky,palm,road]);return world}})
 drawIcons();setRoute();sound()
-if(location.hash==='#race'||(!WITH_TRAILER&&!location.hash))gravity.menu()
+if(location.hash==='#race'||(!WEB_BUILD&&!location.hash))gravity.menu()
 if(location.hash==='#explore')roaming.open()
-if (WITH_TRAILER) {
- const {installPlayer} = require('./pages/player.js')
- installPlayer({
-  canOpen: () => (mode === 'menu'||(gravity.active&&$('gbPanel').dataset.place==='menu')) && !dialog && !busy,
-  quiet: () => { clearKeys(); audio.setVolume(0,0) },
-  restore: sound
- })
-}
 $('paint').innerHTML=colors.map(([name,hex],i)=>'<button title="'+name+'" aria-label="'+name+'" class="swatch" data-action="swatch" data-i="'+i+'" style="background:#'+hex.toString(16).padStart(6,'0')+'"></button>').join('')
 const revs=all('#revs i')
 function swatch(i){

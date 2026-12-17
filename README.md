@@ -1,10 +1,10 @@
 # APEX RUSH 3.4 · 极速狂飙
 
-[**🏁 立即试玩逆重力杯**](https://himing234-collab.github.io/apex-rush/#race)　 ·　 [**九界穿越**](https://himing234-collab.github.io/apex-rush/#explore)　 ·　 [**游戏主菜单**](https://himing234-collab.github.io/apex-rush/)　 ·　 [**3.4 离线版**](https://raw.githubusercontent.com/himing234-collab/apex-rush/main/docs/APEX-RUSH-3.4.html)
+[**🏁 立即试玩逆重力杯**](https://himing234-collab.github.io/apex-rush/#race)　 ·　 [**九界穿越**](https://himing234-collab.github.io/apex-rush/#explore)　 ·　 [**游戏主菜单**](https://himing234-collab.github.io/apex-rush/)　 ·　 [**3.4 离线版**](https://github.com/himing234-collab/apex-rush/releases/download/v3.4.0/APEX-RUSH-3.4.html)　 ·　 [**完整游戏源码**](https://github.com/himing234-collab/apex-rush/releases/download/v3.4.0/APEX-RUSH-3.4-Source.zip)
 
-| [▶ 《逆重力》 · 01:12](https://himing234-collab.github.io/apex-rush/#gravity) | [▶ 《风暴》 · 00:56](https://himing234-collab.github.io/apex-rush/#storm) |
+| [▶ 《逆重力》 · 01:12](https://himing234-collab.github.io/apex-rush/media/gravity.mp4) | [▶ 《风暴》 · 00:56](https://himing234-collab.github.io/apex-rush/media/storm.mp4) |
 | :---: | :---: |
-| [![点击播放逆重力](docs/assets/gravity.jpg)](https://himing234-collab.github.io/apex-rush/#gravity) | [![点击播放风暴](docs/assets/storm.jpg)](https://himing234-collab.github.io/apex-rush/#storm) |
+| [![点击播放逆重力](docs/assets/gravity.jpg)](https://himing234-collab.github.io/apex-rush/media/gravity.mp4) | [![点击播放风暴](docs/assets/storm.jpg)](https://himing234-collab.github.io/apex-rush/media/storm.mp4) |
 | 九车竞速 · 城市折叠 · 断桥飞跃 | 九界穿越 · 开放世界探索 |
 
 ## 3.4 · 逆重力杯
@@ -17,7 +17,7 @@
 
 [九界车型、驾驶操作与开发说明](game/README.md) · [直接探索九界](https://himing234-collab.github.io/apex-rush/#explore)
 
-[**在线试玩**](https://himing234-collab.github.io/apex-rush/) · [**直接进入九界穿越**](https://himing234-collab.github.io/apex-rush/#explore) · [**《风暴》**](https://himing234-collab.github.io/apex-rush/#storm) · [**《逆重力》**](https://himing234-collab.github.io/apex-rush/#gravity) · [3.0 离线游戏与源码](https://github.com/himing234-collab/apex-rush/releases/tag/v3.0.0)
+[**在线试玩**](https://himing234-collab.github.io/apex-rush/) · [**直接进入九界穿越**](https://himing234-collab.github.io/apex-rush/#explore) · [**《风暴》**](https://himing234-collab.github.io/apex-rush/media/storm.mp4) · [**《逆重力》**](https://himing234-collab.github.io/apex-rush/media/gravity.mp4) · [3.0 历史版本](https://github.com/himing234-collab/apex-rush/releases/tag/v3.0.0)
 
 [![金色赛车驶过落日海湾的主菜单，点击进入游戏](.github/previews/title.jpg)](https://himing234-collab.github.io/apex-rush/)
 
@@ -48,10 +48,10 @@
 
 ## 宣传片
 
-- [《风暴》 · 56 秒](https://himing234-collab.github.io/apex-rush/#storm) 展示九界穿越玩法。配乐改编自维瓦尔第《夏》第三乐章。[高清下载](https://github.com/himing234-collab/apex-rush/releases/tag/v3.0.0)
-- [《逆重力》 · 72 秒](https://himing234-collab.github.io/apex-rush/#gravity) 收录新版九车夜赛冲线镜头。3.4 提供可操作的折叠都市、垂直环道和断桥飞跃。配乐改编自贝多芬《第五交响曲》第一乐章。[高清下载](https://github.com/himing234-collab/apex-rush/releases/tag/gravity-break-race)
+- [《风暴》 · 56 秒](https://himing234-collab.github.io/apex-rush/media/storm.mp4) 展示九界穿越玩法。配乐改编自维瓦尔第《夏》第三乐章。[高清下载](https://github.com/himing234-collab/apex-rush/releases/tag/v3.0.0)
+- [《逆重力》 · 72 秒](https://himing234-collab.github.io/apex-rush/media/gravity.mp4) 收录新版九车夜赛冲线镜头。3.4 提供可操作的折叠都市、垂直环道和断桥飞跃。配乐改编自贝多芬《第五交响曲》第一乐章。[高清下载](https://github.com/himing234-collab/apex-rush/releases/tag/gravity-break-race)
 
-打开播放器才加载视频。桌面版默认 1080p60，窄屏及省流模式使用 720p30。[2.1 历史版本与《限界突破》](https://github.com/himing234-collab/apex-rush/releases/tag/v2.1.0)
+点击上方封面单独打开视频。游戏不加载宣传片。[2.1 历史版本与《限界突破》](https://github.com/himing234-collab/apex-rush/releases/tag/v2.1.0)
 
 ## 本地开发
 
@@ -65,7 +65,7 @@ npm --prefix game run pages
 ```
 
 - `build` 生成可单独带走的 `game/APEX-RUSH-3.4.html`，包含贴图、字体和游戏逻辑。
-- `pages` 生成含播放器的 `docs/index.html`。在仓库根目录运行 `python -m http.server 8080 --bind 127.0.0.1 --directory docs`，用浏览器访问 [localhost:8080](http://localhost:8080/)。
+- `pages` 生成独立游戏页 `docs/index.html`。在仓库根目录运行 `python -m http.server 8080 --bind 127.0.0.1 --directory docs`，用浏览器访问 [localhost:8080](http://localhost:8080/)。
 - `test` 覆盖三条路线、三种模式、三种调校构成的 27 个完赛组合，以及六组不转向对照、赛道坡度、车损和碰撞等测试，另有逆重力杯九款车与五种赛事的驾驶对照、碰撞复位、漂移、起步、飞跃与回放采样测试，同时检查九辆探索车的几何、倒车、漂移、氮气限速和越界复位。
 - GitHub Pages 从 `main` 分支的 `/docs` 发布。修改游戏后，重建 Pages 并将源码与页面一并提交。网页视频位于 docs/media/。
 
@@ -74,7 +74,7 @@ npm --prefix game run pages
 | 路径 | 内容 |
 | --- | --- |
 | [game/](game/) | Three.js 渲染、赛道与驾驶模拟、Web Audio、HUD、车库和美术素材 |
-| [game/pages/](game/pages/) | 网页版播放器、响应式样式、分享信息和输入隔离 |
+| [game/pages/](game/pages/) | 网页分享信息 |
 | [trailer/](trailer/) | 预告片工程，含导演时间轴、调色、镜头、配乐与编码脚本 |
 | [docs/](docs/) | 可直接部署的静态站点、移动端及桌面端视频 |
 
