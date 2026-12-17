@@ -72,7 +72,7 @@ function tooling(){
    b.v.push(p.getX(i),p.getY(i),p.getZ(i))
    b.n.push(n.getX(i),n.getY(i),n.getZ(i))
    b.c.push(color.r,color.g,color.b)
-   if(mat.map)b.uv.push(uv?.getX(i)||0,uv?.getY(i)||0)
+   if(mat.map||mat.isShaderMaterial)b.uv.push(uv?.getX(i)||0,uv?.getY(i)||0)
   }
   if(g.index)for(const j of g.index.array)b.i.push(base+j)
   else for(let j=0;j<p.count;j++)b.i.push(base+j)
@@ -94,14 +94,14 @@ function tooling(){
   const v=[],tri=[],uv=[]
   for(let j=0;j<=V;j++)for(let i=0;i<=U;i++){
    v.push(...fn(i/U,j/V))
-   if(mat.map)uv.push(i/U,j/V)
+   if(mat.map||mat.isShaderMaterial)uv.push(i/U,j/V)
    if(!i||!j)continue
    const k=j*(U+1)+i
    tri.push(k-U-2,k-U-1,k,k,k-1,k-U-2)
   }
   const g=new T.BufferGeometry()
   g.setAttribute('position',new T.Float32BufferAttribute(v,3))
-  if(mat.map)g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+  if(mat.map||mat.isShaderMaterial)g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
   g.setIndex(tri);add(mat,c,g)
  }
  function box(m,c,x,y,z,w,h,l,a=0,b=0,d=0){
@@ -114,7 +114,7 @@ function tooling(){
   add(m,c,g.translate(x,y,z))
  }
  function ring(m,c,x,y,z,r,t,axis='z',n=24){
-  const g=new T.TorusGeometry(r,t,5,n)
+  const g=new T.TorusGeometry(r,t,4,n)
   if(axis==='x')g.rotateY(PI/2)
   if(axis==='y')g.rotateX(PI/2)
   add(m,c,g.translate(x,y,z))
@@ -151,6 +151,21 @@ export function makeRoamCar(id=0){
  const matte=new T.MeshStandardMaterial({...base,roughness:.5,metalness:.16})
  const alloy=new T.MeshStandardMaterial({...base,roughness:.255,metalness:.68})
  const light=new T.MeshBasicMaterial({...base,toneMapped:false}), brake=light.clone()
+
+ // Paint gets a narrow cool interference flash at grazing angles. All nine
+ // finishes share one compiled program. Body colour still comes from the mesh.
+ coat.onBeforeCompile=shader=>{
+  shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+   float pearl=pow(1.-abs(dot(normalize(vViewPosition),normal)),2.5);
+   vec3 gbCoatRay=reflect(-normalize(vViewPosition),normal);
+   vec3 sheen=normalize((vec4(gbCoatRay,0.)*viewMatrix).xyz);
+   float glint=1.-smoothstep(.0,.042,abs(sheen.y-.255));
+   float ribbon=1.-smoothstep(.0,.026,abs(sheen.y-.343));
+   float pigment=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b));
+   outgoingLight+=vec3(.27,.58,.92)*(.063*glint+.038*ribbon)*(.3+.7*pigment);
+   outgoingLight+=pearl*(diffuseColor.bgr*.24+vec3(.044,.078,.12));
+   #include <opaque_fragment>`)
+ }
  const Z=[-L,-A,0,A,L],w=profile(Z,width),h=profile(Z,deck)
  const gap=truck?.087:.052,arch=R+gap
  const wheelDist=z=>abs(abs(z)-A)
@@ -172,18 +187,18 @@ export function makeRoamCar(id=0){
   return [s*(w(z)+offset-scoop+.019*sin(v*PI)),y,corner(w(z),z)]
  }
  // Skin, armoured floor and carved doors.
- sheet(coat,paint,44,64,(u,v)=>top(2*u-1,L*(2*v-1)))
+ sheet(coat,paint,36,44,(u,v)=>top(2*u-1,L*(2*v-1)))
  box(matte,ink,0,B+.047,0,1.54,.16,2*L-.246)
  const endTrim=truck?.14:.078
  for(const s of sides){
-  sheet(coat,paint,8,188,(u,v)=>side(s,u,L*(2*v-1)))
+  sheet(coat,paint,6,108,(u,v)=>side(s,u,L*(2*v-1)))
   for(const sign of sides){
    const z0=sign*A
    function archPoint(t,v){
     const angle=PI*(t-.5),r=arch+v*.07,z=z0+sin(angle)*r
     return [s*(w(z)+.012+F*(1-.46*v)+.016*sin(PI*v)),R+cos(angle)*r,z]
    }
-   sheet(rough?matte:coat,rough?carbon:paint,36,4,archPoint)
+   sheet(rough?matte:coat,rough?carbon:paint,30,3,archPoint)
    for(const v of [0,1])sheet(matte,v?carbon:ink,36,1,(u,t)=>{
     const [x,y,z]=archPoint(u,v)
     return [x-s*(v?F+.032:.42)*t,y,z]
@@ -223,6 +238,31 @@ export function makeRoamCar(id=0){
    tube(matte,ink,seq(10,v=>side(s,v,z-v*.042,.004)),.0046)
   }
   tube(matte,carbon,seq(15,v=>side(s,0,lerp(-middle+.18,middle-.109,v),.003)),.0046)
+  // Livery ribbons follow the side station profile. The broken diagonals
+  // wrap over the sill without floating across the open wheel wells.
+  const graphic=(z1,z2,start,end,width,col,mat=coat,dep=.011)=>{
+   sheet(mat,col,14,1,(u,v)=>side(s,lerp(start,end,u)+v*width,lerp(z1,z2,u)+v*.027,dep))
+  }
+  if(rally||truck){
+   const strip=id===8?accent:id===6?ink:id===2?carbon:0x153595
+   graphic(-middle+.03,middle-.09,.867,.864,.079,strip)
+   graphic(-middle+.025,middle-.09,.95,.94,.036,id===8?0xffffff:trim)
+   graphic(-middle+.084,-middle+.274,.4,.85,.055,strip)
+  }else if(race){
+   graphic(-middle+.04,middle-.071,.81,.71,.19,ink)
+   graphic(-middle+.04,middle-.071,.796,.682,.031,trim,light,.016)
+   graphic(.017,middle-.073,.703,.11,.146,ink)
+   graphic(.026,middle-.074,.647,.056,.039,id===4?trim:accent)
+   for(let k=0;k<3;k++)graphic(.26+.12*k,.49+.12*k,.632-.103*k,.629-.103*k,.024,trim,light,.021)
+  }else if(classic){
+   graphic(-middle+.011,middle-.061,.66,.673,.175,ink)
+   graphic(-middle+.011,middle-.061,.864,.874,.028,trim)
+   graphic(-middle+.011,middle-.061,.6,.613,.023,ink)
+  }else{
+   graphic(-middle+.03,middle-.05,.876,.402,.084,accent)
+   graphic(-middle+.06,middle-.037,.798,.233,.069,ink)
+   graphic(-middle+.07,middle-.029,.752,.138,.027,trim,light)
+  }
   const gripZ=min(c-.029,middle-.29)
   box(matte,ink,...side(s,.141,gripZ,.006),.036,.039,.166)
   box(alloy,nickel,...side(s,.14,gripZ,.028),.01,.017,.127)
@@ -230,6 +270,25 @@ export function makeRoamCar(id=0){
   bar(matte,carbon,[s*.76,h(a)-.025,a+.271],[s*xm,ym,a+.216],.037)
   add(coat,id===8?accent:paint,new T.SphereGeometry(1,12,7).scale(.144,.068,.109).translate(s*xm,ym,a+.216))
   add(lens,0x556f8f,new T.SphereGeometry(1,12,7).scale(.114,.052,.048).translate(s*xm,ym,a+.286))
+  bar(light,truck?0xff901d:frost,[s*(xm+.126),ym-.004,a+.185],[s*(xm+.076),ym-.005,a+.141],.008)
+  // Damp the flat vertical shear at the bumper corners with a dark aero
+  // pocket, a chamfered lip and stripes that return from each lamp.
+  for(const k of [-1,1]){
+   const mid=k*(L-.129),inner=k*(A+arch+.074)
+   const cornerPoint=(u,v,ofs)=>side(s,v,lerp(inner,k*L,u),ofs)
+   sheet(matte,ink,7,2,(u,v)=>cornerPoint(.06+.94*u,.634+.281*v-.161*u,.011))
+   for(let j=0;j<2;j++){
+    const t=.656+j*.118
+    sheet(alloy,0x586473,7,1,(u,v)=>cornerPoint(.16+.83*u,t+.027*v-.161*u,.021))
+   }
+   tube(k>0?brake:light,k>0?0xff1a3a:rough?0xff8e1e:frost,seq(8,t=>side(s,.15+.044*(1-t),lerp(inner,k*L,t),.012)),.011,8)
+   if(!rough){
+    for(let t=0;t<(classic?1:2);t++){
+     const y=B+.046+t*.073
+     blade(matte,carbon,s*(w(mid)+.031),.131,[[y,k*(L-.429)],[y+.105,k*(L-.23)],[y+.077,k*(L-.096)],[y+.016,k*(L-.282)]])
+    }
+   }
+  }
   if(id!==6&&id!==8&&id!==2){
    for(let i=0;i<4;i++){
     const z=-A-.111+i*.071
@@ -268,7 +327,7 @@ export function makeRoamCar(id=0){
  }
  const roofDark=pod||id===4||id===8
  for(const [z0,z1,glazed] of [[a,b,true],[b,c,roofDark],[c,d,true]]){
-  sheet(glazed?lens:coat,glazed?glass:(id===2?carbon:paint),22,14,(u,v)=>roof(2*u-1,lerp(z0,z1,v)))
+  sheet(glazed?lens:coat,glazed?glass:(id===2?carbon:paint),20,10,(u,v)=>roof(2*u-1,lerp(z0,z1,v)))
  }
  for(const s of sides){
   const post=b+(c-b)*(truck?.55:.83)
@@ -285,9 +344,48 @@ export function makeRoamCar(id=0){
    tube(matte,carbon,seq(12,t=>roof((t*2-1)*.985,z)),id===0?.025:.018)
   }
  }
+ // Contrast louvres at the C-pillars. A small moulded scoop
+ // distinguishes the utility models from their smooth road counterparts.
+ if(truck||rally){
+  for(const s of sides){
+   for(let j=0;j<3;j++){
+    const z0=lerp(c+.069,d-.061,.15+j*.24)
+    sheet(matte,0x293549,3,2,(u,v)=>{
+     const p=windowPoint(s,.24+.58*u,z0+.016*u+.039*v)
+     p[0]+=s*.013;return p
+    })
+   }
+   const z=-A-.11
+   for(let j=0;j<3;j++){
+    const dz=z-.096*j
+    sheet(matte,ink,5,2,(u,v)=>{
+     let p=top(s*(.39+.247*u),dz+.037*v+.039*u);p[1]+=.009;return p
+    })
+   }
+   // Rubber mudflap lips carry the team hue.
+   if(truck){
+    for(const axle of [-A,A]){
+     const z=axle+arch+.024
+     box(matte,ink,s*.941,.281,z,.32,.337,.047,.067)
+     box(coat,accent,s*.941,.142,z+.037,.299,.032,.017)
+    }
+   }
+  }
+ }
+ // Whiskers, glass edge seals and a small roof transponder.
+ for(const s of sides){
+  tube(matte,ink,seq(18,u=>roof(s*.973,lerp(a+.068,b-.004,u))),.012)
+  tube(alloy,0x48536b,seq(13,u=>roof(s*.963,lerp(c+.048,d-.031,u))),.007)
+  const z=a+(b-a)*.083
+  tube(matte,ink,seq(9,u=>roof((.962*u-.85)*s,z+.038*u)),.009)
+ }
+ if(!truck&&!rally&&!classic){
+  const z=c-.135
+  blade(matte,ink,0,.036,[[Y-.042,z-.111],[Y+.067,z+.06],[Y+.066,z+.096],[Y-.05,z+.139]])
+ }
  // Stripes are draped on the reference surface, not floating planes.
  const band=(fn,z0,z1,offset,width,c0,mat=coat)=>{
-  sheet(mat,c0,5,32,(u,v)=>{
+  sheet(mat,c0,3,20,(u,v)=>{
    const [x,y,z]=fn(offset+(u-.5)*width,lerp(z0,z1,v))
    return [x,y+.006,z]
   })
@@ -326,6 +424,12 @@ export function makeRoamCar(id=0){
   bar(alloy,nickel,nose(s*.022,-.043,.034),nose(s*.051,.046,.034),.012)
   for(let k=0;k<10;k++)bar(matte,carbon,nose(s*(.091+k*.026),-.04,.021),nose(s*(.091+k*.026),.041,.021),.006)
  }
+ if(rough){
+  box(matte,ink,0,B-.014,-L-.031,1.84,.091,.149)
+  box(alloy,0x727880,0,B-.057,-L-.052,1.21,.149,.106,-.23)
+  for(let j=-4;j<=4;j++)box(matte,ink,j*.103,B-.071,-L-.118,.054,.062,.018,-.23)
+  for(const s of sides)ring(coat,accent,s*.718,B-.038,-L-.104,.063,.018,'z',12)
+ }
  if(!rough){
   sheet(matte,carbon,32,2,(u,v)=>{
    const x=(2*u-1)*(N+.052)
@@ -354,6 +458,11 @@ export function makeRoamCar(id=0){
     ring(light,trim,...nose(center,0,.094),.08,.008)
    }
   }else{
+   for(let i=0;i<4;i++){
+    const x=s*N*(.446+i*.063)
+    drum(alloy,0x748499,...nose(x,-.024,.027),.03,.017,'z',8)
+    drum(light,i===3?trim:frost,...nose(x,-.024,.037),.019,.009,'z',8)
+   }
    for(const dy of [0,.047]){
     tube(light,dy?frost:trim,seq(15,t=>nose(s*N*(.42+t*.46),dy+(t-.5)*.064,.038)),dy?.018:.009)
    }
@@ -379,7 +488,7 @@ export function makeRoamCar(id=0){
   m.rotation.y=x*(pod?.53:.32)
   body.add(m)
  }
- const red=0xff163e
+ const red=0xff1539
  const slash=(s,x0,x1,y0,y1,r,col=red)=>{
   tube(brake,col,seq(10,t=>reverse(TAIL*s*lerp(x0,x1,t),lerp(y0,y1,t),.057)),r)
  }
@@ -429,6 +538,25 @@ export function makeRoamCar(id=0){
    }
    halo(s*.79,-.029,.678,.685)
   }
+  // Smoked channels, a separate perimeter blade and a fine animated
+  // reflector core set into the optics.
+  if(!pod&&!classic&&!truck&&id!==0){
+   for(const x of [.537,.8]){
+    const p=x*s*TAIL
+    drum(matte,ink,...reverse(p,0,.104),.056,.012,'z',14)
+    ring(brake,red,...reverse(p,0,.111),.04,.007,'z',14)
+    drum(brake,0xff8774,...reverse(p,0,.12),.019,.009,'z',10)
+   }
+  }
+  if(!classic){
+   const n=truck?.637:rally||id===4?.361:.91
+   tube(brake,0xf62524,seq(15,u=>reverse(s*(.115+u*(n-.115)),-.126,.041)),.008)
+   for(let i=0;i<6;i++){
+    const x=.117+i*.031
+    bar(brake,0xff674e,reverse(s*x,-.116,.047),reverse(s*(x-.014),-.14,.047),.005,4)
+   }
+  }
+  tube(alloy,0x595c71,seq(8,u=>reverse(s*(.06+.89*u),.101,.036)),.008)
   // Twin polished blades at the tail centre.
   bar(alloy,nickel,reverse(s*.02,-.042,.063),reverse(s*.047,.04,.063),.011)
  }
@@ -456,7 +584,17 @@ export function makeRoamCar(id=0){
   for(let k=1;k<8;k++)bar(alloy,0x585460,slot(k/9,.097,.012),slot((k+.48)/9,.639,.012),.008)
   tube(matte,carbon,seq(15,u=>bumper(s*(.298+.63*u),.169,.005)),.006)
  }
- for(let i=-5;i<=5;i++)box(brake,0xe6161f,i*.023,B+.054,L+.092,.015,.038,.018)
+ box(matte,ink,0,B+.051,L+.064,.345,.111,.115)
+ for(let i=-5;i<=5;i++)for(let j=-1;j<=1;j++)box(brake,j?0xff1833:0xff896b,i*.024,B+.053+j*.022,L+.126,.015,.014,.012)
+ for(const s of sides){
+  const x0=s*(TAIL*.965)
+  tube(matte,ink,seq(20,t=>[x0*t,B-.047+.12*t**5,L+.127-.124*t**4]),.029)
+  tube(electric?light:coat,trim,seq(20,t=>[x0*t,B-.051+.12*t**5,L+.154-.124*t**4]),.008)
+  for(let j=0;j<4;j++){
+   let x=s*(.247+j*.096)
+   bar(alloy,0x686f81,[x,B-.044,L+.114],[x,B+.061,L+.084],.009,4)
+  }
+ }
  for(const s of sides){
   for(let j=0;j<4;j++){
    const x=s*(.247+j*.096)
@@ -474,23 +612,39 @@ export function makeRoamCar(id=0){
   drum(matte,0x030408,x,pipeY,L+.154,.088,.008)
   ring(alloy,nickel,x,pipeY,L+.157,.094,.009)
   ring(electric?light:alloy,electric?trim:0x485686,x,pipeY,L+.157,.071,.007)
+  ring(alloy,id===4?0xc68238:0x394976,x,pipeY,L+.149,.103,.008)
+  for(let j=0;j<8;j++){
+   const a=j*PI/4
+   box(alloy,0x84868a,x+.079*sin(a),pipeY+.079*cos(a),L+.165,.005,.013,.013,0,0,-a)
+  }
  }
  // One atlas holds a world-specific registration plate and door graphics.
  if(typeof document!=='undefined'){
   const canvas=document.createElement('canvas')
-  canvas.width=1024;canvas.height=1024
+  canvas.width=1024;canvas.height=1152
   const g=canvas.getContext('2d'),hex=n=>'#'+n.toString(16).padStart(6,'0')
-  g.fillStyle='#0d101b';g.fillRect(0,0,1024,405)
+  g.fillStyle='#060b1a';g.fillRect(0,0,1024,405)
+  g.fillStyle=hex(trim);g.fillRect(21,35,111,288)
+  for(let i=0;i<4;i++){g.fillStyle=i%2?'#091126':'#fff';g.fillRect(21,35+i*72,55,72);g.fillStyle=i%2?'#fff':'#091126';g.fillRect(76,35+i*72,56,72)}
   g.textAlign='center';g.fillStyle=hex(trim);g.font='italic 900 58px Arial'
   g.fillText('S O L   /   W O R K S',512,69)
-  g.fillStyle='#ffffff';g.font='900 241px Arial';g.fillText('APX '+tag,512,314,905)
+  g.fillStyle='#ffffff';g.font='900 241px Arial';g.fillText('APX '+tag,552,314,771)
   g.fillStyle=hex(trim);g.fillRect(32,352,960,18)
   g.save();g.transform(1,0,-.24,1,211,0)
   g.fillStyle='#0e121f';g.fillRect(62,463,899,525)
   g.fillStyle=hex(trim);g.fillRect(62,463,51,525);g.fillRect(142,463,17,525)
+  g.fillStyle=hex(accent);g.fillRect(918,463,43,525)
+  g.fillStyle='#f4f7ff';g.fillRect(159,463,759,14)
   g.fillStyle='#ffffff';g.font='900 419px Arial';g.fillText(tag,578,834,748)
   g.fillStyle=hex(trim);g.font='bold 98px Arial';g.fillText(title,578,949,738)
   g.restore()
+  g.fillStyle='#051224';g.fillRect(0,1024,1024,128)
+  g.fillStyle=hex(trim);g.fillRect(0,1132,1024,10)
+  g.font='italic 900 78px Arial';g.fillStyle='#faffff'
+  g.fillText('APEX   /   '+title,512,1110,787)
+  for(const x of [44,947])for(let j=0;j<3;j++){
+   g.fillStyle=hex(j===2?accent:trim);g.fillRect(x+j*15,1062,9,41)
+  }
   const texture=new T.CanvasTexture(canvas)
   texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=4
   const decals=new T.MeshBasicMaterial({map:texture,side:T.DoubleSide,alphaTest:.5,toneMapped:false})
@@ -499,19 +653,33 @@ export function makeRoamCar(id=0){
    const {position:p,uv}=g.attributes
    for(let j=0;j<p.count;j++){
     const u=uv.getX(j),v=uv.getY(j)
-    p.setXYZ(j,...point(u,v));uv.setY(j,y+h*v)
+    p.setXYZ(j,...point(u,v));uv.setY(j,(128+1024*(y+h*v))/1152)
    }
    add(decals,0xffffff,g)
+  }
+  const visorStart=b-(b-a)*(truck?.14:.192)
+  badge(20,4,(u,v)=>{
+   const [x,y,z]=roof((1-u*2)*.97,lerp(visorStart,b-.017,v))
+   return [x,y+.008,z-.008]
+  },-.124,.122)
+  // Hood numbers are oriented to the oncoming camera; the small side
+  // numbers sit clear of the knife-edge stripe and mirror.
+  if(!classic&&!rally&&!truck){
+   badge(12,8,(u,v)=>{
+    const [x,y,z]=top(.54-u*.34,lerp(-L+.216,-L+.482,v))
+    return [x,y+.011,z]
+   },.004,.559)
   }
   const y=rear-.275
   box(matte,ink,0,y,L+.067,.574,.227,.087)
   box(alloy,nickel,0,y,L+.116,.552,.209,.019)
   badge(1,1,(u,v)=>[(u-.5)*.533,y+(v-.5)*.195,L+.128],.61,.389)
   for(const s of sides)for(const t of sides)drum(alloy,nickel,s*.245,y+t*.081,L+.131,.007,.008,'z',6)
-  for(const s of sides)badge(16,8,(u,v)=>side(s,.245+.563*(1-v),-.17-s*(u-.5)*.727,.012),.001,.569)
+  for(const s of sides)badge(18,9,(u,v)=>side(s,.218+.52*(1-v),-.229-s*(u-.5)*.677,.021),.001,.569)
  }
  // Aero kits / expedition equipment. Every silhouette and rear deck is
  // designed around the primary chase view, as well as ground-level shots.
+ let flap
  function wing(span,y,z,depth,dihedral,plates){
   const foil=(t,v,bottom=0)=>{
    const u=2*t-1
@@ -526,12 +694,37 @@ export function makeRoamCar(id=0){
    bar(matte,carbon,[x,h0,za],[x,y,zb],.034)
    bar(matte,carbon,[x,h0,zb],[x,y,za],.029)
    box(matte,ink,x,h0+.039,z+depth*.56,.12,.043,depth)
+   box(alloy,0x434854,x,y-.028,zb,.095,.092,.087)
    if(plates){
     const z0=z+.061,z1=z+depth+.172,y0=y+dihedral
     blade(coat,paint,span*s,.029,[[y0+.063,z0],[y0+.138,z1-.127],[y0+.123,z1],[y0-.091,z1-.045],[y0-.07,z0+.037]])
     bar(light,trim,[s*span,y0+.129,z1-.116],[s*span,y0+.125,z1],.008)
+    blade(matte,carbon,(span+.017)*s,.009,[[y0+.039,z0+.026],[y0+.115,z1-.119],[y0+.09,z1-.012],[y0-.016,z1-.037]])
+    for(let j=0;j<3;j++){
+     const dz=z1-.086-j*.051
+     bar(light,trim,[s*(span+.024),y0+.047,dz],[s*(span+.024),y0+.084,dz-.029],.006)
+    }
    }
   }
+  if(rough)return
+  // The upper air brake is a single batched moving element. Its hinge
+  // stays fixed to the main foil over the full range of deployment.
+  const tool=tooling()
+  flap=new T.Group()
+  flap.position.set(0,y+.085,z+depth*.899)
+  body.add(flap)
+  function at(u,v){
+   const q=u*2-1
+   return [q*span*.948,q*q*dihedral+.031*v,v*.135+.081*q*q]
+  }
+  tool.sheet(matte,carbon,18,2,at)
+  tool.sheet(matte,trim,18,1,(u,v)=>{const [x,y,z]=at(u,1);return [x,y-.016*v,z]})
+  for(const d of sides){
+   const px=span*.478*d
+   tool.box(matte,0x677286,px,.012,.048,.022,.041,.056)
+   bar(alloy,nickel,[px,y+.056,z+depth*.8],[px,y+.092,z+depth*.94],.014)
+  }
+  tool.pack(flap)
  }
  function rack(z0,z1,width){
   for(const s of sides){
@@ -570,8 +763,8 @@ export function makeRoamCar(id=0){
   for(const s of sides){
    blade(matte,ink,s*.914,.056,[[.854,1.242],[1.026,1.852],[1.032,2.164],[.921,2.14]])
    for(let j=0;j<4;j++){
-    const x=1.071*s,j0=.33+j*.109
-    blade(matte,carbon,x,.046,[[B+.076,j0-.185],[B+.271,j0+.09],[B+.291,j0+.154],[B+.073,j0-.056]])
+    const x=1.013*s,j0=.33+j*.109
+    blade(matte,carbon,x,.152,[[B+.076,j0-.185],[B+.271,j0+.09],[B+.291,j0+.154],[B+.073,j0-.056]])
     bar(light,accent,[x,B+.081,j0-.182],[x,B+.274,j0+.098],.009)
    }
   }
@@ -674,6 +867,16 @@ export function makeRoamCar(id=0){
   for(const y0 of [.491,.911,1.156])bar(matte,ink,[-.647,y0,-L-.072],[.647,y0,-L-.072],.045)
  }
  if(id===7){
+  for(const s of sides){
+   for(let i=0;i<4;i++){
+    const x=.454+i*.104
+    const dyn=(t,v)=>{
+     const [a,b,c]=bumper(s*(x+.046*v+.072*t),.134+.7*t,.022)
+     return [a,b,c]
+    }
+    sheet(coat,0x71559c,4,1,dyn)
+   }
+  }
   blade(coat,paint,0,.064,[[Y-.073,.21],[1.39,2.018],[1.345,2.35],[.738,2.278]])
   bar(light,trim,[0,1.115,.368],[0,1.398,2.023],.012)
   bar(light,trim,[0,1.344,2.355],[0,.785,2.286],.012)
@@ -706,53 +909,123 @@ export function makeRoamCar(id=0){
    const z=1.917+k*.141
    box(alloy,carbon,0,h(z)+.026,z,1.071,.041,.046)
   }
+  // Two removable traction boards secured to the rear deck.
+  for(const s of sides){
+   const x=.667*s
+   box(matte,ink,x,h(L)+.07,L-.233,.248,.054,.454)
+   for(let j=0;j<6;j++)box(alloy,j%2?nickel:accent,x,h(L)+.11,L-.412+j*.062,.219,.03,.039)
+  }
   box(matte,ink,0,h(L)+.019,L-.073,.587,.051,.088)
   box(brake,red,0,h(L)+.024,L-.026,.559,.019,.008)
  }
  pack(body)
  // Wheel template, one draw call each once cloned. Cambered and mirrored.
- const wheels=[],wheelMaterial=new T.MeshStandardMaterial({...base,roughness:.424,metalness:.238})
- const prot=new T.Group(),tireWidth=truck?.183:.151,hubR=R*(truck?.536:rally?.665:.795)
- const tireR=R-(truck?.023:.009),sidewall=tireWidth+.011
+ const wheels=[],wheelMaterial=new T.MeshStandardMaterial({...base,roughness:.34,metalness:.38})
+ const prot=new T.Group(),tireWidth=truck?.183:.151,hubR=R*(truck?.588:rally?.706:.784)
+ const tireR=R-(truck?.019:.003),sidewall=tireWidth+.01
  const m=wheelMaterial
- drum(m,rubber,0,0,0,tireR,tireWidth*2,'x',36)
- for(const s of sides)ring(m,rubber,s*(tireWidth-.026),0,0,tireR-.026,.034,'x',40)
- ring(m,0x343341,sidewall,0,0,tireR-.042,.005,'x',36)
- if(truck)for(let i=0;i<28;i++){
-  const k=i*TAU/28
-  box(m,0x22232a,0,(R-.021)*cos(k),(R-.021)*sin(k),tireWidth*1.96,.04,.071,k,.101*(i%2?1:-1))
+ const tyreProfile=[
+  [-tireWidth*.82,tireR-.01],[-tireWidth*.62,tireR],[tireWidth*.60,tireR],
+  [tireWidth*.84,tireR-.005],[tireWidth*.977,tireR-.025],
+  [sidewall,tireR-.053],[sidewall+.005,hubR+.011],[sidewall-.015,hubR]
+ ]
+ const radial=(x,r,k)=>[x,r*cos(k),r*sin(k)]
+ const hoop=(x,r,w,c,n=36)=>sheet(m,c,n,1,(u,v)=>radial(x,r+w*v,u*TAU))
+ sheet(m,rubber,40,tyreProfile.length-1,(u,v)=>{
+  const [x,r]=tyreProfile[Math.round(v*(tyreProfile.length-1))]
+  return radial(x,r,u*TAU)
+ })
+ drum(m,ink,-tireWidth*.82,0,0,tireR-.011,.011,'x',32)
+ if(truck)for(let i=0;i<34;i++){
+  const k=i*TAU/34
+  box(m,0x22232a,0,(R-.019)*cos(k),(R-.019)*sin(k),tireWidth*1.96,.038,.063,k,.13*(i%2?1:-1))
+ }else for(let i=-1;i<=1;i++){
+  sheet(m,0x0c0c13,32,1,(u,v)=>radial(i*.062+v*.009,tireR+.001,u*TAU))
  }
- drum(m,ink,sidewall,0,0,hubR,.009,'x',36)
- ring(m,electric?trim:nickel,sidewall,0,0,hubR,.014,'x',36)
- if(!pod){
-  drum(m,0x5a5961,sidewall+.008,0,0,hubR*.761,.009,'x')
-  drum(m,carbon,sidewall+.019,0,0,hubR*.411,.009,'x')
+ if(rough)hoop(sidewall+.006,hubR+.043,.008,0x505361)
+ for(let j=0;j<2;j++)for(let i=0;i<7;i++){
+  const r=rough?hubR+.035:hubR+.021,k=PI*j+i*.067
+  sheet(m,i<5?0x98a1ac:trim,2,1,(u,v)=>radial(sidewall+.006,r+(rough?.029:.012)*v,k+u*.044+.017*v))
  }
- const spokes=classic?5:rally?14:pod?9:truck?7:6
- if(pod)drum(m,carbon,sidewall+.027,0,0,hubR*.882,.045,'x')
+ drum(m,ink,sidewall-.046,0,0,hubR,.024,'x',32)
+ sheet(m,0x43465a,36,1,(u,v)=>radial(sidewall-.042+v*.072,hubR*.979,u*TAU))
+ ring(m,classic?nickel:0x506073,sidewall+.028,0,0,hubR,.012,'x',36)
+ hoop(sidewall+.041,hubR-.011,.007,electric||truck?trim:nickel)
+ hoop(sidewall+.042,hubR-.017,.005,carbon)
+ const rotor=hubR*.776
+ drum(m,0x726f77,sidewall-.023,0,0,rotor,.009,'x',28)
+ hoop(sidewall-.017,rotor*.84,rotor*.118,0x9fa1a4)
+ drum(m,carbon,sidewall-.012,0,0,rotor*.55,.015,'x',18)
+ // Two arcs of vent holes and indexing notches on the outer rim.
+ for(let i=0;i<24;i++){
+  const k=i*TAU/24,r=rotor*(i%2?.68:.82)
+  sheet(m,0x171722,1,1,(u,v)=>radial(sidewall-.014,r+v*.015,k+u*.041+v*.039))
+  if(truck&&i%2===0)drum(m,nickel,sidewall+.043,hubR*.94*cos(k),hubR*.94*sin(k),.011,.017,'x',6)
+ }
+ const spokes=[6,9,7,11,5,5,6,8,7][id]
+ const tint=[0x76fafa,0xf7fdff,0xbf955c,0xc6fffe,0x9fa3af,0xf2dcb2,0x62717b,0xc4d0ef,0xbccae5][id]
  for(let i=0;i<spokes;i++){
-  const k=TAU*i/spokes,r=hubR*.542
-  const tint=classic?nickel:id===0?trim:truck?0x9c8979:id===4?0x65606a:paint
-  if(pod){
-   box(m,tint,sidewall+.057,r*cos(k),r*sin(k),.011,hubR*.751,.072,k+.434)
-  }else box(m,tint,sidewall+.029,r*cos(k),r*sin(k),.034,hubR*.856,rally?.022:.043,k+.182)
-  drum(m,nickel,sidewall+.06,.05*cos(k),.05*sin(k),.008,.017,'x',6)
-  if(truck)drum(m,trim,sidewall+.039,hubR*.917*cos(k),hubR*.917*sin(k),.012,.049,'x',6)
+  const off=TAU*i/spokes
+  // The leading reveal and trailing undercut give each blade a different
+  // reflectance as it sweeps across the garage lights.
+  const spokePoint=(u,v,t=0,branch=1)=>{
+   const w=pod?.34-.16*u:truck?.254-.13*u:classic?.348-.22*u:rally?.156-.093*u:.25-.184*u
+   const k=off+(pod?.47:classic?0:.151)*u+w*(v-.5)+branch*(race?.17*ease((u-.34)/.66):0)
+   const x=sidewall+.039+.016*v-.031*u*u-.029*t
+   return radial(x,hubR*(.18+.79*u),k)
+  }
+  for(const branch of race?sides:[1]){
+   const n=race?5:3
+   sheet(m,id===4&&branch<0?0xffae38:tint,n,1,(u,v)=>spokePoint(u,v,0,branch))
+   for(const q of [0,1])sheet(m,q===0?0x4e4b57:carbon,n,1,(u,v)=>spokePoint(u,q,v,branch))
+   if(pod||classic)sheet(m,pod?trim:carbon,n,1,(u,v)=>{
+    const p=spokePoint(.25+u*.75,.58+.18*v,0,branch);p[0]+=.002;return p
+   })
+  }
  }
- drum(m,ink,sidewall+.047,0,0,.071,.027,'x')
- drum(m,accent,sidewall+.065,0,0,.033,.019,'x',8)
+ drum(m,0x3d4353,sidewall+.046,0,0,.078,.041,'x',16)
+ drum(m,ink,sidewall+.067,0,0,.067,.009,'x',16)
+ drum(m,accent,sidewall+.074,0,0,.04,.019,'x',8)
+ for(let j=0;j<6;j++)drum(m,nickel,...radial(sidewall+.076,.058,j*TAU/6),.008,.014,'x',6)
  pack(prot)
+ // Calipers are fixed to the steering knuckle, independently of wheel spin.
+ const fixed=new T.Group()
+ const caliper=truck?accent:classic?0xff3921:rally?0xffea2f:id===4?trim:id===0?0xff1663:0x2eb5ff
+ box(m,caliper,sidewall+.002,.012,.629*hubR,.026,.173,.083)
+ box(m,0x212431,sidewall+.015,.012,.629*hubR,.006,.094,.027)
+ pack(fixed)
  for(const s of sides)for(const sign of sides){
-  const joint=new T.Group(),wheel=prot.clone(),z=sign*A
+  const joint=new T.Group(),wheel=prot.clone(),brakes=fixed.clone(),z=sign*A
   joint.position.set(s*(w(z)+F*.814-tireWidth),R,z)
-  wheel.scale.x=s
-  joint.add(wheel);root.add(joint);wheels.push({wheel,joint,front:sign<0})
+  wheel.scale.x=s;brakes.scale.x=s
+  joint.add(wheel,brakes);root.add(joint);wheels.push({wheel,joint,front:sign<0})
  }
  const plume=new T.Group(),jets=[]
- const jet=new T.MeshBasicMaterial({...base,blending:T.AdditiveBlending,transparent:true,opacity:.86,depthWrite:false,toneMapped:false})
+ const jet=new T.ShaderMaterial({
+  side:T.DoubleSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false,
+  uniforms:{clock:{value:0},tint:{value:new T.Color(id===4?0xff3409:id===5?0xff791c:id===7?0x8f37ff:id===3?0x07edd1:0x137aff)}},
+  vertexShader:`varying vec2 p;uniform float clock;
+  void main(){p=uv;vec3 v=position;
+   float noise=.12*sin(p.y*22.-clock*37.+sin(p.x*18.85))+.13*sin(p.y*12.-clock*42.);
+   v.xy*=1.+noise+.09*sin(p.y*32.);
+   v.y+=.025*p.y*p.y*sin(clock*23.+p.y*8.);
+   gl_Position=projectionMatrix*modelViewMatrix*vec4(v,1.);
+  }`,
+  fragmentShader:`varying vec2 p;uniform vec3 tint;uniform float clock;
+  void main(){
+    float core=1.-smoothstep(.0,.38,p.y);
+    float knot=.66+.21*sin(p.y*28.-clock*29.)+.11*sin(p.y*15.+clock*13.);
+    vec3 light=mix(tint*1.43,vec3(.36,.74,1.23),core);
+    gl_FragColor=vec4(light,(1.-p.y)*(.36+core*.19)*knot);
+    #include <colorspace_fragment>
+  }`
+ })
  jet.forceSinglePass=true
- for(const [r,l,col] of [[.084,1.08,id===4?0xf23106:0x352af5],[.064,.683,id===4?0xffb706:0x46aaff],[.049,.329,0xd6ffff]]){
-  sheet(jet,col,14,8,(u,v)=>[r*cos(u*TAU)*(1-v)**.66,r*sin(u*TAU)*(1-v)**.66,l*v])
+ for(const [r,l] of [[.074,1.68],[.061,1.08],[.116,1.21]]){
+  sheet(jet,0xffffff,10,12,(u,v)=>{
+   const width=r*(1-v)**.68*(1+.25*sin(v*PI*2))
+   return [width*cos(u*TAU),width*sin(u*TAU),l*v]
+  })
  }
  pack(plume)
  for(const s of sides){
@@ -763,16 +1036,25 @@ export function makeRoamCar(id=0){
   const alpha=1-Math.exp(-dt*9),moving=sat(abs(speed)/19)
   body.rotation.z=lerp(body.rotation.z,(rough?.057:.028)*moving*steer,alpha)
   body.rotation.x=lerp(body.rotation.x,braking&&speed>1?-.015:boost?.013:0,alpha)
-  body.position.y=(rough?.01:.003)*moving*sin(time*(truck?22:43))
+  const dive=(braking?-.014:boost?.008:0)*moving
+  body.position.y=(rough?.012:.003)*moving*sin(time*(truck?22:43))+dive
+  body.position.x=steer*moving*(rough?.015:.007)
   for(const {wheel,joint,front} of wheels){
    wheel.rotation.x=(wheel.rotation.x-speed*dt/R)%TAU
    if(front)joint.rotation.y=lerp(joint.rotation.y,-steer*.334,alpha)
   }
+  if(flap){
+   const target=braking&&abs(speed)>9?-.69:boost?.095:-.145*moving
+   flap.rotation.x=lerp(flap.rotation.x,target,alpha)
+  }
+  jet.uniforms.clock.value=time
   brake.color.setScalar(braking?3.25:.95)
   haloMat.uniforms.power.value=braking?1.347:.603
   for(let i=0;i<2;i++){
    jets[i].visible=!!boost
-   jets[i].scale.z=1+.133*sin(time*85+i)+.146*cos(time*61)
+   jets[i].scale.z=.67+.33*moving+.124*sin(time*73+i)+.108*cos(time*61)
+   jets[i].rotation.y=-steer*.12
+   jets[i].rotation.x=.019*cos(time*27+i)
   }
  }
  return {root,update}

@@ -1,12 +1,12 @@
 {
   "name": "apex-rush",
-  "version": "3.0.0",
+  "version": "3.4.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.cjs",
     "pages": "node build.cjs --pages",
-    "test": "node checks.mjs && node roamChecks.mjs"
+    "test": "node checks.mjs && node roamChecks.mjs && node gravityChecks.mjs && node validate34.mjs"
   },
   "dependencies": {
     "three": "0.187.0",

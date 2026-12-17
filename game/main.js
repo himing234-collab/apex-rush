@@ -1,3 +1,4 @@
+import {installGravity} from './gravity.js'
 import {installRoam} from './roam.js'
 import {Race,Track,races,clamp,disciplines,setups} from './race'
 import {pad,stamp,delta,register,record,medal,splits,goal,grid} from './records'
@@ -53,12 +54,14 @@ const roaming=installRoam({
  $,prefs,audio,input,press:code=>keys.add(code),clearKeys,setMode,say,sound,save,quit,
  startAudio,create:async()=>{if(!world)world=await World.create($('world'),[sky,palm,road]);return world}
 })
+const gravity=installGravity({$,prefs,clearKeys,setMode,input,quit,audio,startAudio,say,create:async()=>{if(!world)world=await World.create($('world'),[sky,palm,road]);return world}})
 drawIcons();setRoute();sound()
+if(location.hash==='#race'||(!WITH_TRAILER&&!location.hash))gravity.menu()
 if(location.hash==='#explore')roaming.open()
 if (WITH_TRAILER) {
  const {installPlayer} = require('./pages/player.js')
  installPlayer({
-  canOpen: () => mode === 'menu' && !dialog && !busy,
+  canOpen: () => (mode === 'menu'||(gravity.active&&$('gbPanel').dataset.place==='menu')) && !dialog && !busy,
   quiet: () => { clearKeys(); audio.setVolume(0,0) },
   restore: sound
  })
@@ -284,6 +287,7 @@ function fire(task,node){
   case 'radio':prefs.radio=!old;if(prefs.radio){prefs.mute=false;prefs.music=prefs.music||42}sound();break
   case 'fullscreen':
    try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>say('当前浏览器无法进入全屏'))}catch{say('当前浏览器无法进入全屏')}break
+  case 'gravity':gravity.menu();break
   case 'explore':roaming.open();break
   case 'event':prefs.mode=+node.dataset.i;setRoute();break
   case 'routes':routes();break
@@ -333,6 +337,12 @@ document.addEventListener('input',e=>{
 document.addEventListener('keydown',e=>{
  const c=e.code
  if(roaming.active||e.ctrlKey||e.metaKey||e.altKey)return
+ if(gravity.active){
+  if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Space','ShiftLeft','ShiftRight','KeyW','KeyA','KeyD','KeyS'].includes(c)){e.preventDefault();keys.add(c)}
+  if(['Enter','Space','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(c))e.preventDefault()
+  if(!e.repeat)gravity.key(c)
+  return
+ }
  if(busy){if(['KeyW','ShiftLeft','ArrowUp','ShiftRight'].includes(c))keys.add(c);return}
  if(photo){if(!e.repeat&&(c==='Escape'||c==='KeyF'))unphoto();return}
  if(c==='Escape'||(c==='KeyP'&&mode==='run')){
@@ -345,6 +355,7 @@ document.addEventListener('keydown',e=>{
   return
  }
  if(mode==='menu'){
+  if(c==='KeyG'&&!e.repeat){fire('gravity');return}
   if(!e.repeat&&c==='KeyE'){fire('explore');return}
   if(!e.repeat&&['Enter','Space','ArrowLeft','ArrowRight'].includes(c)){e.preventDefault();fire(c==='ArrowLeft'?'prev':c==='ArrowRight'?'next':'play')}
   return
@@ -362,7 +373,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('keyup',e=>keys.delete(e.code))
 document.addEventListener('pointerdown',e=>{
  const a=e.target.closest('[data-key]')
- if(a&&(mode==='run'||roaming.driving)&&!dialog){
+ if(a&&(mode==='run'||mode==='gravity'||roaming.driving)&&!dialog){
   e.preventDefault();a.setPointerCapture(e.pointerId)
   touch.set(e.pointerId,a.dataset.key);a.classList.add('pressed')
  }

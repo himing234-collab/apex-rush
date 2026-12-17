@@ -57,3 +57,11 @@
 @media(prefers-reduced-motion:reduce){#poster,#popup{animation:none}button{transition:none}}
 
 #cinema #other-film{color:var(--y);margin-right:auto}.film-bar.end{gap:1em}@media(max-width:520px){.film-bar.end a:last-child{display:none}.film-bar.end{font-size:12px;gap:.6em}}
+
+#watch,#stormWatch,.gbNav .filmLink{background:#ffce25;color:#0b1222;border:0;border-radius:6px;font-weight:850;white-space:nowrap}
+#watch svg,#watch small{color:inherit;border-color:#08132255}
+#stormWatch{font-size:clamp(13px,1vw,21px);height:clamp(36px,3.2vw,64px);padding:0 1.2em;background:#0b1426ed;color:#ffda49;border:1px solid #ffda49}
+.gbNav .filmLink{padding:.48em .84em}
+#watch:hover,#stormWatch:hover,.gbNav .filmLink:hover{background:white;color:#121725}
+@media(max-width:760px),(max-height:520px){#stormWatch{display:none}#watch span{font-size:0}#watch span:after{content:'预告';font-size:12px}.gbNav{gap:.7em}.gbNav .filmLink{font-size:.9em}}
+@media(max-width:480px){.gbNav{font-size:11px}.gbBrand{font-size:10px}}

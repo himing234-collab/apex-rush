@@ -8,7 +8,7 @@ const lobby=[1027,3,1016,250]
 
 // Bake static faces into spatial batches. Each block shares a single material,
 // including the painted trim, window grids, LED panels and shop windows.
-function batch(T,scene,material){
+export function batch(T,scene,material){
  const p=[],c=[],u=[],ix=[],rgb=new T.Color()
  function quad(a,b,d,e,color=white,uv=flat,shade=1){
   const n=p.length/3

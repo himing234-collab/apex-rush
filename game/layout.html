@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>APEX RUSH 3.0 · 极速狂飙</title><style>/*style*/</style></head>
+<title>APEX RUSH 3.4 · 逆重力杯</title><style>/*style*/</style></head>
 <body data-mode="menu">
 <canvas id="world"></canvas>
 <div id="poster"></div>
 <section id="home" class="screen">
  <header>
   <div class="brand"><svg viewBox="0 0 50 32"><path fill="#ffce24" d="M0 31 18 1H29L11 31ZM16 31 34 1H43L25 31ZM30 31 43 10 50 31H41L40 26 37 31Z"/></svg><b>SOL BAY</b><span></span><small>STREET SERIES</small></div>
-  <div class="tools">
+  <div class="tools"><button data-action="gravity" id="gbLaunch">逆重力杯</button>
    <button data-action="mute" title="音效开关" aria-label="音效开关" class="sq" data-icon="volume"></button>
    <button data-action="settings" title="游戏设置" aria-label="游戏设置" class="sq" data-icon="gear"></button>
    <button data-action="fullscreen" title="全屏" aria-label="切换全屏" class="sq" data-icon="max"></button>
@@ -139,6 +139,8 @@
  </article>
 </section>
 <!--roam-->
+<section id="gbPanel" hidden class="screen"></section>
+<div id="gbHud" hidden><i id="gbBar"></i><div id="gbHead"><b id="gbRank"></b><span id="gbStage"></span><span id="gbTime"></span><button data-gb="cam">视角</button><button data-gb="pause">暂停</button></div><div id="gbCue"></div><div id="gbGauge"><b id="gbSpeed"></b> KM/H<i id="gbNitro"></i></div></div>
 <div id="notice"></div>
 <div class="screen" id="loading" hidden><span></span><b>正在准备赛道</b></div>
 <script>/*bundle*/</script></body></html>

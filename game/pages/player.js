@@ -8,7 +8,7 @@ export function installPlayer({canOpen, quiet, restore}) {
   const error = get('film-error')
   let source,compact
   const requested = () => ({'#trailer':'gravity','#gravity':'gravity','#storm':'storm'})[location.hash]
-  const fragment = '#gravity'
+  let opener=trigger,previous=''
   let fallback = false
 
   function start() {
@@ -51,9 +51,14 @@ export function installPlayer({canOpen, quiet, restore}) {
     else if (box.open) box.close()
   }
   function resetLink() {
-    if (requested()) history.replaceState(null,'',location.pathname + location.search)
+    if (requested()) history.replaceState(null,'',location.pathname + location.search + previous)
   }
-  trigger.addEventListener('click', () => {
+  document.addEventListener('click', e => {
+    const link=e.target.closest('#watch,#stormWatch,.filmLink')
+    if(!link)return
+    opener=link
+    previous=location.hash==='#race'?'#race':''
+    const fragment=link.id==='stormWatch'?'#storm':'#gravity'
     if (!canOpen()) return
     if (location.hash !== fragment) history.replaceState(null,'',fragment)
     show()
@@ -82,7 +87,7 @@ export function installPlayer({canOpen, quiet, restore}) {
     play.hidden = true
     resetLink()
     restore()
-    trigger.focus({preventScroll:true})
+    opener.focus({preventScroll:true})
   })
   window.addEventListener('hashchange', followLink)
   followLink()
