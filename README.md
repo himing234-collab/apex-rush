@@ -2,9 +2,9 @@
 
 [**🏁 立即试玩逆重力杯**](https://himing234-collab.github.io/apex-rush/#race)　 ·　 [**九界穿越**](https://himing234-collab.github.io/apex-rush/#explore)　 ·　 [**游戏主菜单**](https://himing234-collab.github.io/apex-rush/)　 ·　 [**3.4 离线版**](https://github.com/himing234-collab/apex-rush/releases/download/v3.4.0/APEX-RUSH-3.4.html)　 ·　 [**完整游戏源码**](https://github.com/himing234-collab/apex-rush/releases/download/v3.4.0/APEX-RUSH-3.4-Source.zip)
 
-| [▶ 《逆重力》 · 01:12](https://himing234-collab.github.io/apex-rush/media/gravity.mp4) | [▶ 《风暴》 · 00:56](https://himing234-collab.github.io/apex-rush/media/storm.mp4) | [▶ 《限界突破》日文版 · 00:36](https://himing234-collab.github.io/apex-rush/media/limit-jp.mp4) |
+| [▶ 《逆重力》 · 01:12](https://himing234-collab.github.io/apex-rush/media/gravity-mobile.mp4) | [▶ 《风暴》 · 00:56](https://himing234-collab.github.io/apex-rush/media/storm-mobile.mp4) | [▶ 《限界突破》日文版 · 00:36](https://himing234-collab.github.io/apex-rush/media/limit-mobile.mp4) |
 | :---: | :---: | :---: |
-| [![点击播放逆重力](docs/assets/gravity.jpg)](https://himing234-collab.github.io/apex-rush/media/gravity.mp4) | [![点击播放风暴](docs/assets/storm.jpg)](https://himing234-collab.github.io/apex-rush/media/storm.mp4) | [![点击播放限界突破日文版](docs/assets/limit-jp.jpg)](https://himing234-collab.github.io/apex-rush/media/limit-jp.mp4) |
+| [![点击播放逆重力](docs/assets/gravity.jpg)](https://himing234-collab.github.io/apex-rush/media/gravity-mobile.mp4) | [![点击播放风暴](docs/assets/storm.jpg)](https://himing234-collab.github.io/apex-rush/media/storm-mobile.mp4) | [![点击播放限界突破日文版](docs/assets/limit-jp.jpg)](https://himing234-collab.github.io/apex-rush/media/limit-mobile.mp4) |
 | 九车竞速 · 城市折叠 · 断桥飞跃 | 九界穿越 · 开放世界探索 | 36 秒日语概念预告 |
 
 [**打开宣传片索引页**](https://himing234-collab.github.io/apex-rush/trailers.html)
@@ -19,7 +19,7 @@
 
 [九界车型、驾驶操作与开发说明](game/README.md) · [直接探索九界](https://himing234-collab.github.io/apex-rush/#explore)
 
-[**在线试玩**](https://himing234-collab.github.io/apex-rush/) · [**直接进入九界穿越**](https://himing234-collab.github.io/apex-rush/#explore) · [**《风暴》**](https://himing234-collab.github.io/apex-rush/media/storm.mp4) · [**《逆重力》**](https://himing234-collab.github.io/apex-rush/media/gravity.mp4) · [3.0 历史版本](https://github.com/himing234-collab/apex-rush/releases/tag/v3.0.0)
+[**在线试玩**](https://himing234-collab.github.io/apex-rush/) · [**直接进入九界穿越**](https://himing234-collab.github.io/apex-rush/#explore) · [**《风暴》**](https://himing234-collab.github.io/apex-rush/media/storm-mobile.mp4) · [**《逆重力》**](https://himing234-collab.github.io/apex-rush/media/gravity-mobile.mp4) · [3.0 历史版本](https://github.com/himing234-collab/apex-rush/releases/tag/v3.0.0)
 
 [![金色赛车驶过落日海湾的主菜单，点击进入游戏](.github/previews/title.jpg)](https://himing234-collab.github.io/apex-rush/)
 
@@ -50,11 +50,11 @@
 
 ## 宣传片
 
-- [《风暴》 · 56 秒](https://himing234-collab.github.io/apex-rush/media/storm.mp4) 展示九界穿越玩法。配乐改编自维瓦尔第《夏》第三乐章。[高清下载](https://github.com/himing234-collab/apex-rush/releases/tag/v3.0.0)
-- [《逆重力》 · 72 秒](https://himing234-collab.github.io/apex-rush/media/gravity.mp4) 收录新版九车夜赛冲线镜头。3.4 提供可操作的折叠都市、垂直环道和断桥飞跃。配乐改编自贝多芬《第五交响曲》第一乐章。[高清下载](https://github.com/himing234-collab/apex-rush/releases/tag/gravity-break-race)
-- [《限界突破》日文版 · 36 秒](https://himing234-collab.github.io/apex-rush/media/limit-jp.mp4) 日文字幕概念预告。[制作说明](trailer/README.md)
+- [《风暴》 · 56 秒](https://himing234-collab.github.io/apex-rush/media/storm-mobile.mp4) 展示九界穿越玩法。配乐改编自维瓦尔第《夏》第三乐章。[高清下载](https://github.com/himing234-collab/apex-rush/releases/tag/v3.0.0)
+- [《逆重力》 · 72 秒](https://himing234-collab.github.io/apex-rush/media/gravity-mobile.mp4) 收录新版九车夜赛冲线镜头。3.4 提供可操作的折叠都市、垂直环道和断桥飞跃。配乐改编自贝多芬《第五交响曲》第一乐章。[高清下载](https://github.com/himing234-collab/apex-rush/releases/tag/gravity-break-race)
+- [《限界突破》日文版 · 36 秒](https://himing234-collab.github.io/apex-rush/media/limit-mobile.mp4) 日文字幕概念预告。[制作说明](trailer/README.md)
 
-点击上方封面单独打开视频。游戏不加载宣传片。[2.1 历史版本与《限界突破》](https://github.com/himing234-collab/apex-rush/releases/tag/v2.1.0)
+点击上方封面观看 720p 轻量版。[1080p 高清版](https://himing234-collab.github.io/apex-rush/trailers.html)可在宣传片索引页选择。游戏不加载宣传片。[2.1 历史版本与《限界突破》](https://github.com/himing234-collab/apex-rush/releases/tag/v2.1.0)
 
 ## 本地开发
 
@@ -82,3 +82,4 @@ npm --prefix game run pages
 | [docs/](docs/) | 可直接部署的静态站点、移动端及桌面端视频 |
 
 第三方依赖 Three.js、Inter、JetBrains Mono 的许可见 [game/licenses](game/licenses/)。四幅原始美术素材及其[生成说明](game/美术提示词.md)随源码提供。
+
